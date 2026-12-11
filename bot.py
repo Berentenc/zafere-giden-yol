@@ -6,7 +6,7 @@ import feedparser
 import firebase_admin
 from firebase_admin import credentials, firestore
 
-BOT_TOKEN = os.environ["BOT_TOKEN"]
+BOT_TOKEN = os.environ["BOT_TOKEN"].strip()
 FIREBASE_KEY = json.loads(os.environ["FIREBASE_KEY"])
 
 GRUP_ID = -1005941009301
@@ -39,21 +39,24 @@ def haber_gonder(baslik, link):
         "text": mesaj,
         "parse_mode": "HTML"
     }
-    requests.post(tg_api, json=veri)
+    yanit = requests.post(tg_api, json=veri).json()
+    print("Telegram Yanıtı:", yanit)
+    return yanit.get("ok", False)
 
 def main():
     for url in RSS_KAYNAKLARI:
         akis = feedparser.parse(url)
+        print("Bulunan haber sayısı:", len(akis.entries))
         for haber in akis.entries[:5]:
             hid = hashlib.md5(haber.link.encode()).hexdigest()
-            doc_ref = db.collection("haberler").document(hid)
+            doc_ref = db.collection("haberler_v2").document(hid)
             if not doc_ref.get().exists:
-                haber_gonder(haber.title, haber.link)
-                doc_ref.set({
-                    "baslik": haber.title,
-                    "link": haber.link,
-                    "tarih": firestore.SERVER_TIMESTAMP
-                })
+                if haber_gonder(haber.title, haber.link):
+                    doc_ref.set({
+                        "baslik": haber.title,
+                        "link": haber.link,
+                        "tarih": firestore.SERVER_TIMESTAMP
+                    })
 
 if __name__ == "__main__":
     main()
