@@ -616,3 +616,573 @@
 </script>
 </body>
 </html>
+      <option value="Barış Mah.">📍 Barış Mahallesi</option>
+      <option value="Büyükşehir Mah.">📍 Büyükşehir Mahallesi</option>
+      <option value="Cumhuriyet Mah.">📍 Cumhuriyet Mahallesi</option>
+      <option value="Dereağzı Mah.">📍 Dereağzı Mahallesi</option>
+      <option value="Gürpınar Mah.">📍 Gürpınar Mahallesi</option>
+      <option value="Kavaklı Mah.">📍 Kavaklı Mahallesi</option>
+      <option value="Marmara Mah.">📍 Marmara Mahallesi</option>
+      <option value="Sahil Mah.">📍 Sahil Mahallesi</option>
+      <option value="Yakuplu Mah.">📍 Yakuplu Mahallesi</option>
+    </select>
+    <select id="inRole">
+      <option value="Sandık Görevlisi / Müşahit">4. Görev: Sandık Görevlisi / Müşahit</option>
+      <option value="Mahalle Saha Gönüllüsü">4. Görev: Mahalle Saha Gönüllüsü</option>
+      <option value="Gençlik Kolları Üyesi">4. Görev: Gençlik Kolları Üyesi</option>
+      <option value="Teşkilat Destekçi Üyesi">4. Görev: Teşkilat Destekçi Üyesi</option>
+    </select>
+    <label style="display:flex;align-items:flex-start;gap:8px;font-size:11px;color:var(--muted);margin-bottom:10px;cursor:pointer;">
+      <input type="checkbox" id="kvkkCheck" checked style="width:auto;margin-top:2px;">
+      <span>6698 sayılı KVKK kapsamında iletişim bilgilerimin teşkilat gönüllü koordinasyonu amacıyla kaydedilmesini onaylıyorum.</span>
+    </label>
+    <button class="btn btn-green" onclick="registerUser()">✅ ÖN KAYDI TAMAMLA</button>
+    <div id="regMsg" style="font-size:12px;color:#4ade80;margin-top:8px;font-weight:700;"></div>
+  </div>
+
+  <!-- ŞİFRELİ YÖNETİCİ (ADMIN) PANELİ -->
+  <div id="adminPanelCard" class="card" style="display:none;border:1.5px solid var(--gold);">
+    <h2>🛡️ Yönetici (Admin) Üye Kontrol Merkezi</h2>
+    <p>Kayıtlı üyeleri düzenleyebilir (✏️), banlayabilir (🚫), silebilir (🗑️) ve Excel listesi indirebilirsiniz.</p>
+    <button class="btn btn-blue" style="margin-bottom:10px;" onclick="exportExcel()">📊 TÜM ÜYELERİ EXCEL İNDİR (.CSV)</button>
+    <div id="adminUserList"></div>
+  </div>
+</div>
+
+<!-- 2. SOHBET ODASI -->
+<div id="tab-chat" class="section">
+  <div class="card">
+    <h2>💬 Teşkilat Sohbet & Koordinasyon Odası</h2>
+    <div class="chat-box" id="chatBox">
+      <div class="chat-msg"><b>Karargâh Yönetimi</b>Hoş geldiniz! Beylikdüzü saha, sandık ve gençlik koordinasyon mesajlarınızı buradan paylaşabilirsiniz.</div>
+    </div>
+    <div style="display:flex;gap:6px;">
+      <input type="text" id="chatInput" placeholder="Mesajınızı yazın..." style="margin-bottom:0;" onkeypress="if(event.key==='Enter') sendChat()">
+      <button class="btn btn-gold btn-sm" onclick="sendChat()">Gönder</button>
+    </div>
+  </div>
+</div>
+
+<!-- 3. BEYLİKDÜZÜ ÇÖZÜM MASASI -->
+<div id="tab-cozum" class="section">
+  <div class="card">
+    <h2>🆘 Beylikdüzü Sorun & Çözüm Masası</h2>
+    <div class="row2">
+      <select id="czMah">
+        <option value="Adnan Kahveci Mah.">📍 Adnan Kahveci Mah.</option>
+        <option value="Barış Mah.">📍 Barış Mah.</option>
+        <option value="Büyükşehir Mah.">📍 Büyükşehir Mah.</option>
+        <option value="Cumhuriyet Mah.">📍 Cumhuriyet Mah.</option>
+        <option value="Dereağzı Mah.">📍 Dereağzı Mah.</option>
+        <option value="Gürpınar Mah.">📍 Gürpınar Mah.</option>
+        <option value="Kavaklı Mah.">📍 Kavaklı Mah.</option>
+        <option value="Marmara Mah.">📍 Marmara Mah.</option>
+        <option value="Sahil Mah.">📍 Sahil Mah.</option>
+        <option value="Yakuplu Mah.">📍 Yakuplu Mah.</option>
+      </select>
+      <select id="czKat">
+        <option value="🚌 Ulaşım & Metrobüs">🚌 Ulaşım & Metrobüs</option>
+        <option value="🎓 Gençlik & Eğitim">🎓 Gençlik & Eğitim</option>
+        <option value="🏗️ Altyapı & Çevre">🏗️ Altyapı & Çevre</option>
+        <option value="🏪 Esnaf & Ekonomi">🏪 Esnaf & Ekonomi</option>
+      </select>
+    </div>
+    <input type="text" id="czTxt" placeholder="Sorun veya çözüm önerinizi yazın...">
+    <button class="btn" onclick="addCozum()">📩 Çözüm Masasına İlet (+30 Puan)</button>
+  </div>
+  <div class="card" id="cozumList">
+    <div class="list-item"><b>🚌 Ulaşım • Gürpınar Mah.</b><div style="margin:4px 0;">Metrobüs ring sefer sıklığının artırılması talebi.</div><div class="meta"><span>Vatandaş Talebi</span><span style="color:#4ade80;">✅ TAKİBE ALINDI</span></div></div>
+  </div>
+</div>
+
+<!-- 4. BEYLİKDÜZÜ 10 MAHALLE LİGİ -->
+<div id="tab-lig" class="section">
+  <div class="card">
+    <h2>🏆 Beylikdüzü 10 Mahalle Teşkilat Ligi</h2>
+    <p>Her yeni üye kaydı ve çözüm bildirimi mahallenize puan kazandırır!</p>
+    <div id="mahLigBox"></div>
+  </div>
+</div>
+
+<!-- 5. GENÇLİK KÜRSÜSÜ -->
+<div id="tab-kursu" class="section">
+  <div class="card">
+    <h2>🎙️ Gençlik Kürsüsü & Açık Mikrofon</h2>
+    <input type="text" id="krTxt" placeholder="Gençlik için proje veya etkinlik fikrini yaz...">
+    <button class="btn btn-gold" onclick="addKursu()">🚀 Kürsüde Yayınla (+25 Puan)</button>
+  </div>
+  <div class="card" id="kursuList">
+    <div class="list-item"><b>🎓 Hafta Sonu Ücretsiz YKS & Dil Etüt Merkezi</b><div style="margin:4px 0;">İlçe binamızda üniversiteli gönüllülerle ücretsiz etüt açılsın.</div><div class="meta"><span>Gençlik Kolları</span><button class="btn btn-gold btn-sm" onclick="voteBtn(this)">👍 Destek Ver (84)</button></div></div>
+  </div>
+</div>
+<!-- 6. SPOR & EĞİTİM -->
+<div id="tab-spor" class="section">
+  <div class="card">
+    <h2>⚽ Spor & Gönüllü Branş Eğitimi</h2>
+    <div class="row2">
+      <select id="spCat">
+        <option value="⚽ Futbol">⚽ Futbol</option>
+        <option value="🏐 Voleybol">🏐 Voleybol</option>
+        <option value="🎾 Tenis">🎾 Tenis</option>
+        <option value="🏊 Yüzme">🏊 Yüzme</option>
+        <option value="🏋️ Fitness">🏋️ Fitness</option>
+        <option value="🎓 Gönüllü Ders">🎓 Dil / Yazılım / YKS</option>
+      </select>
+      <select id="spRole">
+        <option value="Katılımcı">🙋‍♂️ Katılımcıyım</option>
+        <option value="Gönüllü Eğitmen">🏅 Gönüllü Eğitmenim</option>
+      </select>
+    </div>
+    <input type="text" id="spNote" placeholder="Gün, saat ve branş detayı...">
+    <button class="btn btn-gold" onclick="addSimpleList('sporList', 'spCat', 'spRole', 'spNote')">➕ Listeye Ekle</button>
+  </div>
+  <div class="card" id="sporList">
+    <div class="list-item"><b>⚽ Futbol • Gönüllü Antrenman</b><div class="meta"><span>Beylikdüzü Gençlik</span><span>Cmt 18:00</span></div></div>
+  </div>
+</div>
+
+<!-- 7. İŞ & DAYANIŞMA -->
+<div id="tab-is" class="section">
+  <div class="card">
+    <h2>💼 İş, İşçi & Esnaf Dayanışma Panosu</h2>
+    <div class="row2">
+      <select id="jobCat">
+        <option value="🏢 Eleman Aranıyor">🏢 Eleman Arıyorum</option>
+        <option value="👷‍♂️ İş Arıyorum">👷‍♂️ İş / Staj Arıyorum</option>
+        <option value="🛠️ Esnaf İndirimi">🛠️ Esnaf / İşletme</option>
+      </select>
+      <input type="text" id="jobSec" placeholder="Meslek / Sektör">
+    </div>
+    <input type="text" id="jobNote" placeholder="Açıklama, ilçe ve iletişim...">
+    <button class="btn" onclick="addSimpleList('jobList', 'jobCat', 'jobSec', 'jobNote')">📢 İlan Yayınla</button>
+  </div>
+  <div class="card" id="jobList">
+    <div class="list-item"><b>🏢 Eleman Aranıyor • Tekniker</b><div class="meta"><span>Beylikdüzü OSB</span><span>SGK + Yol + Yemek</span></div></div>
+  </div>
+</div>
+
+<!-- 8. ETKİNLİK & CANLI KONUM -->
+<div id="tab-etkinlik" class="section">
+  <div class="card">
+    <h2>🎉 Sosyal Etkinlik & Konumlu Buluşma Ekle</h2>
+    <div class="row2">
+      <select id="evCat">
+        <option value="☕ Tanışma Kahvaltısı">☕ Tanışma Kahvaltısı</option>
+        <option value="🏕️ Doğa Yürüyüşü">🏕️ Doğa Yürüyüşü</option>
+        <option value="🎮 Satranç & E-Spor">🎮 Satranç & E-Spor</option>
+        <option value="🎭 Kültür & Sinema">🎭 Kültür & Sinema</option>
+      </select>
+      <select id="evMah">
+        <option value="Beylikdüzü Yaşam Vadisi">📍 Yaşam Vadisi</option>
+        <option value="Adnan Kahveci Mah.">📍 Adnan Kahveci Mah.</option>
+        <option value="Barış Mah.">📍 Barış Mah.</option>
+        <option value="Büyükşehir Mah.">📍 Büyükşehir Mah.</option>
+        <option value="Cumhuriyet Mah.">📍 Cumhuriyet Mah.</option>
+        <option value="Dereağzı Mah.">📍 Dereağzı Mah.</option>
+        <option value="Gürpınar Sahil">📍 Gürpınar Sahil</option>
+        <option value="Kavaklı Mah.">📍 Kavaklı Mah.</option>
+        <option value="Marmara Mah.">📍 Marmara Mah.</option>
+        <option value="Yakuplu Mah.">📍 Yakuplu Mah.</option>
+      </select>
+    </div>
+    <input type="text" id="evNote" placeholder="Gün, saat ve açık buluşma adresi...">
+    <button class="btn btn-gold" onclick="addEventMap()">✨ Konumlu Etkinlik Ekle</button>
+  </div>
+  <div class="card" id="eventList">
+    <div class="list-item">
+      <b>☕ Pazar Tanışma Kahvaltısı • Yaşam Vadisi</b>
+      <div style="margin:4px 0;">Pazar 10:00 • Tüm üyelerimiz ve aileleri davetlidir.</div>
+      <div class="meta"><span>Beylikdüzü Teşkilat</span><button class="btn btn-gold btn-sm" onclick="openMap('Beylikdüzü Yaşam Vadisi, İstanbul')">📍 Konuma Git</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- 9. RESMİ ÜYELİK YÖNLENDİRME & SPONSOR -->
+<div id="tab-sponsor" class="section">
+  <div class="card" style="border:1.5px solid var(--gold);">
+    <h2>🇹🇷 Resmi Parti Üyelik Yönlendirmesi (Yasal)</h2>
+    <p>2820 sayılı Siyasi Partiler Kanunu gereği resmi parti üyeliği yalnızca Zafer Partisi resmi online sistemi veya e-Devlet üzerinden tamamlanır:</p>
+    <button class="btn" onclick="goResmi('zafer')">🏛️ Zafer Partisi Resmi Online Üyelik</button>
+    <button class="btn btn-blue" onclick="goResmi('edevlet')">🔐 e-Devlet Siyasi Parti Üyelik Sorgula</button>
+  </div>
+
+  <div class="card">
+    <h2>📢 Sponsor & Reklam Panosu Ekle</h2>
+    <input type="text" id="spFirm" placeholder="İşletme / Firma Adı">
+    <select id="spKind">
+      <option value="🏆 Spor Sponsoru">🏆 Spor & Forma Sponsoru</option>
+      <option value="☕ Etkinlik Sponsoru">☕ İkram & Ulaşım Sponsoru</option>
+      <option value="📺 Pano İlanı">📺 Dijital Pano İlanı</option>
+    </select>
+    <input type="text" id="spDesc" placeholder="Kayan panoda görünecek tanıtım mesajı...">
+    <button class="btn btn-gold" onclick="addSponsorItem()">🚀 Panoda Yayınla</button>
+  </div>
+  <div class="card" id="sponsorList"></div>
+</div>
+
+<!-- ALT SABİT MENÜ -->
+<div class="bottom-bar">
+  <div class="b-item active" onclick="openTab('tab-uye', 0)"><span>🪪</span>Üye/Kart</div>
+  <div class="b-item" onclick="openTab('tab-chat', 1)"><span>💬</span>Sohbet</div>
+  <div class="b-item" onclick="openTab('tab-spor', 2)"><span>⚽</span>Spor/Eğt</div>
+  <div class="b-item" onclick="openTab('tab-is', 3)"><span>💼</span>İş Ağı</div>
+  <div class="b-item" onclick="openTab('tab-etkinlik', 4)"><span>🎉</span>Etkinlik</div>
+  <div class="b-item" onclick="openTab('tab-sponsor', 5)"><span>🇹🇷</span>Resmi/Sp</div>
+</div>
+
+<script>
+  const ADMIN_PASS = "ZFR2026";
+  let isAdmin = false;
+  let pts = 0, likes = 48;
+
+  let user = JSON.parse(localStorage.getItem('bd_user_v1')) || {
+    name: 'GÖNÜLLÜ ÜYE',
+    role: 'Beylikdüzü • Sandık Görevlisi',
+    serial: 'ZFR-' + Math.floor(1000 + Math.random() * 9000)
+  };
+
+  let mahalleLig = JSON.parse(localStorage.getItem('bd_lig_v1')) || {
+    "Adnan Kahveci Mah.": 420, "Gürpınar Mah.": 395, "Yakuplu Mah.": 360,
+    "Kavaklı Mah.": 340, "Barış Mah.": 315, "Büyükşehir Mah.": 290,
+    "Cumhuriyet Mah.": 275, "Marmara Mah.": 250, "Dereağzı Mah.": 220, "Sahil Mah.": 195
+  };
+
+  function syncUI() {
+    document.getElementById('cardSerial').innerText = '#' + user.serial;
+    document.getElementById('cardName').innerText = user.name.toUpperCase();
+    document.getElementById('cardLoc').innerText = user.role;
+    document.getElementById('likeCount').innerText = likes;
+    document.getElementById('rankText').innerText = 'Gönüllü Nefer • ' + pts + ' Puan';
+  }
+  syncUI();
+
+  function openTab(id, idx) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    document.querySelectorAll('.tab-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
+    document.querySelectorAll('.b-item').forEach((b, i) => b.classList.toggle('active', i === idx));
+    if (id === 'tab-lig') renderLig();
+  }
+
+  function openMap(adres) {
+    const u = ['https://', 'https://google.com', '/maps/search/?api=1&query=', encodeURIComponent(adres)].join('');
+    window.open(u, '_blank');
+  }
+
+  function goResmi(hedef) {
+    const u = hedef === 'zafer'
+      ? ['https://', 'zaferpartisi.org.tr', '/online-uyelik'].join('')
+      : ['https://', 'www.turkiye.gov.tr', '/yargitay-siyasi-parti-uyeligi-sorgula'].join('');
+    window.open(u, '_blank');
+  }
+
+  function toggleAdmin() {
+    if (isAdmin) {
+      isAdmin = false;
+      document.getElementById('admBtn').classList.remove('unlocked');
+      document.getElementById('admBtn').innerText = '🔐 Admin';
+      document.getElementById('adminPanelCard').style.display = 'none';
+      return;
+    }
+    const p = prompt('🛡️ Yönetici (Admin) Şifresini Giriniz:');
+    if (p === ADMIN_PASS) {
+      isAdmin = true;
+      document.getElementById('admBtn').classList.add('unlocked');
+      document.getElementById('admBtn').innerText = '🔓 Admin Açık';
+      document.getElementById('adminPanelCard').style.display = 'block';
+      renderAdminList();
+    } else if (p !== null) {
+      alert('❌ Hatalı şifre!');
+    }
+  }
+
+  function registerUser() {
+    const n = document.getElementById('inName').value.trim();
+    const p = document.getElementById('inPhone').value.trim();
+    const m = document.getElementById('inMahalle').value;
+    const r = document.getElementById('inRole').value;
+    const kvkk = document.getElementById('kvkkCheck').checked;
+    const bans = JSON.parse(localStorage.getItem('bd_bans_v1') || '[]');
+
+    if (bans.includes(p)) return alert('🚫 Bu telefon numarası yönetici tarafından engellenmiştir.');
+    if (!kvkk) return alert('Lütfen KVKK onay kutusunu işaretleyiniz.');
+    if (n.length < 3) return alert('Lütfen Adınızı ve Soyadınızı yazınız.');
+    if (p.replace(/\D/g, '').length < 10) return alert('Lütfen geçerli bir telefon numarası giriniz.');
+    if (!m) return alert('Lütfen Beylikdüzü mahallenizi seçiniz.');
+
+    user.name = n;
+    user.role = 'Beylikdüzü / ' + m + ' • ' + r;
+    localStorage.setItem('bd_user_v1', JSON.stringify(user));
+
+    let list = JSON.parse(localStorage.getItem('bd_members_v1') || '[]');
+    list.unshift({ ad: n, tel: p, mahalle: m, gorev: r, tarih: new Date().toLocaleString('tr-TR') });
+    localStorage.setItem('bd_members_v1', JSON.stringify(list));
+
+    mahalleLig[m] = (mahalleLig[m] || 200) + 50;
+    localStorage.setItem('bd_lig_v1', JSON.stringify(mahalleLig));
+
+    pts += 50; syncUI();
+    if (isAdmin) renderAdminList();
+
+    document.getElementById('regMsg').innerHTML =
+      '✅ <b>' + m + '</b> kaydınız alındı (' + list.length + '. üye)! Resmi parti üyeliği için:<br>' +
+      '<button class="btn btn-gold btn-sm" style="margin-top:6px;" onclick="goResmi(\'zafer\')">🏛️ Zafer Partisi Resmi Üyeliğe Git</button>';
+    document.getElementById('inName').value = '';
+    document.getElementById('inPhone').value = '';
+    document.getElementById('inMahalle').value = '';
+  }
+
+  function renderAdminList() {
+    const list = JSON.parse(localStorage.getItem('bd_members_v1') || '[]');
+    const bans = JSON.parse(localStorage.getItem('bd_bans_v1') || '[]');
+    const box = document.getElementById('adminUserList');
+    if (!list.length) {
+      box.innerHTML = '<div style="color:#9aa5b8;font-size:12px;">Henüz kayıtlı üye yok.</div>';
+      return;
+    }
+    box.innerHTML = list.map((u, i) => {
+      const banned = bans.includes(u.tel);
+      return '<div class="list-item" style="' + (banned ? 'opacity:0.5;' : '') + '">' +
+        '<b>' + (i + 1) + '. ' + u.ad + ' (' + u.mahalle + ')</b>' +
+        '<div style="font-size:11.5px;color:#9aa5b8;margin:3px 0;">📞 ' + u.tel + ' • ' + u.gorev + '</div>' +
+        '<div style="margin-top:6px;">' +
+          '<button class="adm-btn" style="background:#2563eb;" onclick="admEdit(' + i + ')">✏️ Düzelt</button>' +
+          '<button class="adm-btn" style="background:#7f1d1d;" onclick="admBan(\'' + u.tel + '\')">' + (banned ? '✅ Engel Kaldır' : '🚫 Banla') + '</button>' +
+          '<button class="adm-btn" style="background:#dc2626;" onclick="admDel(' + i + ')">🗑️ Sil</button>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+  }
+
+  function admEdit(i) {
+    let list = JSON.parse(localStorage.getItem('bd_members_v1') || '[]');
+    const u = list[i];
+    if (!u) return;
+    const ad = prompt('Ad Soyad:', u.ad);
+    if (ad === null) return;
+    const tel = prompt('Telefon:', u.tel);
+    if (tel === null) return;
+    const mah = prompt('Mahalle:', u.mahalle);
+    if (mah === null) return;
+    list[i] = { ...u, ad: ad.trim() || u.ad, tel: tel.trim() || u.tel, mahalle: mah.trim() || u.mahalle };
+    localStorage.setItem('bd_members_v1', JSON.stringify(list));
+    renderAdminList();
+  }
+
+  function admDel(i) {
+    let list = JSON.parse(localStorage.getItem('bd_members_v1') || '[]');
+    if (!confirm(list[i]?.ad + ' kaydını silmek istiyor musunuz?')) return;
+    list.splice(i, 1);
+    localStorage.setItem('bd_members_v1', JSON.stringify(list));
+    renderAdminList();
+  }
+
+  function admBan(tel) {
+    let bans = JSON.parse(localStorage.getItem('bd_bans_v1') || '[]');
+    bans = bans.includes(tel) ? bans.filter(t => t !== tel) : [...bans, tel];
+    localStorage.setItem('bd_bans_v1', JSON.stringify(bans));
+    renderAdminList();
+  }
+
+  function exportExcel() {
+    const list = JSON.parse(localStorage.getItem('bd_members_v1') || '[]');
+    if (!list.length) return alert('İndirilecek üye kaydı bulunmuyor.');
+    let csv = "\uFEFFSira;Ad Soyad;Telefon;Beylikduzu Mahallesi;Gorev;Tarih\n";
+    list.forEach((u, i) => {
+      csv += '"' + (i + 1) + '";"' + u.ad + '";"' + u.tel + '";"' + u.mahalle + '";"' + u.gorev + '";"' + u.tarih + '"\n';
+    });
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'Beylikduzu_Uyeler.csv';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    if (navigator.clipboard) navigator.clipboard.writeText(csv).catch(() => {});
+    alert('📊 Excel (.CSV) listesi indirildi ve panoya kopyalandı!');
+  }
+
+  function likeCard() {
+    likes++;
+    pts += 5;
+    syncUI();
+  }
+
+  function downloadCard() {
+    const c = document.createElement('canvas');
+    c.width = 900;
+    c.height = 500;
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = '#19090d';
+    ctx.fillRect(0, 0, 900, 500);
+    ctx.strokeStyle = '#f5b942';
+    ctx.lineWidth = 8;
+    ctx.strokeRect(18, 18, 864, 464);
+    ctx.fillStyle = '#f5b942';
+    ctx.font = 'bold 24px sans-serif';
+    ctx.fillText('RESMİ DİJİTAL TEŞKİLAT BERATI', 48, 72);
+    ctx.fillText('#' + user.serial, 720, 72);
+    ctx.fillStyle = '#fff';
+    ctx.font = 'bold 42px sans-serif';
+    ctx.fillText(user.name.toUpperCase(), 48, 175);
+    ctx.fillStyle = '#f5b942';
+    ctx.font = 'bold 23px sans-serif';
+    ctx.fillText(user.role, 48, 225);
+    ctx.fillStyle = '#e30a17';
+    ctx.beginPath();
+    ctx.arc(765, 365, 65, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#fff';
+    ctx.font = 'bold 17px sans-serif';
+    ctx.fillText('MÜHÜRLÜ', 722, 370);
+    const url = c.toDataURL('image/png');
+    document.getElementById('cardPreviewImg').src = url;
+    document.getElementById('cardPreviewBox').style.display = 'block';
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'Kart-' + user.serial + '.png';
+    a.click();
+  }
+
+  function sendChat() {
+    const inp = document.getElementById('chatInput');
+    const txt = inp.value.trim();
+    if (!txt) return;
+    const box = document.getElementById('chatBox');
+    const div = document.createElement('div');
+    div.className = 'chat-msg';
+    const saat = new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+    div.innerHTML = '<b>' + user.name + ' (' + saat + ')</b>' + txt.replace(/</g, '&lt;');
+    box.appendChild(div);
+    box.scrollTop = box.scrollHeight;
+    inp.value = '';
+    pts += 5;
+    syncUI();
+  }
+
+  function addCozum() {
+    const m = document.getElementById('czMah').value;
+    const k = document.getElementById('czKat').value;
+    const t = document.getElementById('czTxt').value.trim();
+    if (!t) return alert('Lütfen sorun veya önerinizi yazınız.');
+    const div = document.createElement('div');
+    div.className = 'list-item';
+    div.innerHTML = '<b>' + k + ' • ' + m + '</b><div style="margin:4px 0;">' + t.replace(/</g, '&lt;') + '</div><div class="meta"><span>' + user.name + '</span><span style="color:#4ade80;">✅ KAYDA ALINDI</span></div>';
+    document.getElementById('cozumList').prepend(div);
+    document.getElementById('czTxt').value = '';
+    mahalleLig[m] = (mahalleLig[m] || 200) + 25;
+    localStorage.setItem('bd_lig_v1', JSON.stringify(mahalleLig));
+    pts += 30;
+    syncUI();
+  }
+
+  function renderLig() {
+    const box = document.getElementById('mahLigBox');
+    const arr = Object.entries(mahalleLig).sort((a, b) => b[1] - a[1]);
+    const max = arr[0][1] || 500;
+    box.innerHTML = arr.map(([m, p], i) => {
+      const med = i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : (i + 1) + '.';
+      const w = Math.round((p / max) * 100);
+      return '<div class="list-item"><div style="display:flex;justify-content:space-between;font-weight:800;"><span>' + med + ' ' + m + '</span><span style="color:#f5b942;">' + p + ' Puan</span></div><div class="mah-bar"><div class="mah-fill" style="width:' + w + '%"></div></div></div>';
+    }).join('');
+  }
+
+  function addKursu() {
+    const t = document.getElementById('krTxt').value.trim();
+    if (!t) return alert('Lütfen fikrinizi yazınız.');
+    const div = document.createElement('div');
+    div.className = 'list-item';
+    div.innerHTML = '<b>💡 Gençlik Önerisi</b><div style="margin:4px 0;">' + t.replace(/</g, '&lt;') + '</div><div class="meta"><span>' + user.name + '</span><button class="btn btn-gold btn-sm" onclick="voteBtn(this)">👍 Destek Ver (1)</button></div>';
+    document.getElementById('kursuList').prepend(div);
+    document.getElementById('krTxt').value = '';
+    pts += 25;
+    syncUI();
+  }
+
+  function voteBtn(btn) {
+    const m = btn.innerText.match(/\((\d+)\)/);
+    const n = m ? parseInt(m[1], 10) + 1 : 1;
+    btn.innerText = '✅ Desteklendi (' + n + ')';
+    btn.disabled = true;
+    pts += 5;
+    syncUI();
+  }
+
+  function addSimpleList(boxId, id1, id2, id3) {
+    const v1 = document.getElementById(id1).value;
+    const v2 = document.getElementById(id2).value;
+    const v3 = document.getElementById(id3).value.trim();
+    if (!v3) return alert('Lütfen detay giriniz.');
+    const div = document.createElement('div');
+    div.className = 'list-item';
+    div.innerHTML = '<b>' + v1 + ' • ' + v2 + '</b><div style="margin:4px 0;">' + v3.replace(/</g, '&lt;') + '</div><div class="meta"><span>' + user.name + '</span><span>Yeni Eklendi</span></div>';
+    document.getElementById(boxId).prepend(div);
+    document.getElementById(id3).value = '';
+    pts += 15;
+    syncUI();
+  }
+
+  function addEventMap() {
+    const c = document.getElementById('evCat').value;
+    const m = document.getElementById('evMah').value;
+    const n = document.getElementById('evNote').value.trim();
+    if (!n) return alert('Lütfen buluşma adresi ve saatini yazınız.');
+    const konum = 'Beylikdüzü ' + m + ' ' + n + ', İstanbul';
+    const div = document.createElement('div');
+    div.className = 'list-item';
+    div.innerHTML = '<b>' + c + ' • ' + m + '</b><div style="margin:4px 0;">' + n.replace(/</g, '&lt;') + '</div><div class="meta"><span>' + user.name + '</span><button class="btn btn-gold btn-sm" onclick="openMap(\'' + konum.replace(/'/g, '') + '\')">📍 Konuma Git</button></div>';
+    document.getElementById('eventList').prepend(div);
+    document.getElementById('evNote').value = '';
+    pts += 20;
+    syncUI();
+  }
+
+  function addSponsorItem() {
+    const f = document.getElementById('spFirm').value.trim();
+    const k = document.getElementById('spKind').value;
+    const d = document.getElementById('spDesc').value.trim();
+    if (!f || !d) return alert('Firma adı ve mesaj giriniz.');
+    const div = document.createElement('div');
+    div.className = 'list-item';
+    div.innerHTML = '<b>' + k + ': ' + f + '</b><div style="margin:4px 0;">' + d.replace(/</g, '&lt;') + '</div>';
+    document.getElementById('sponsorList').prepend(div);
+    document.getElementById('billboardText').innerText = '📢 SPONSOR: ' + f + ' — ' + d + ' • ' + document.getElementById('billboardText').innerText;
+    document.getElementById('spFirm').value = '';
+    document.getElementById('spDesc').value = '';
+    pts += 30;
+    syncUI();
+  }
+
+  let actx = null, mTimer = null, mPlay = false;
+  function toggleMars() {
+    const b = document.getElementById('marsBtn');
+    if (mPlay) {
+      clearInterval(mTimer);
+      mPlay = false;
+      b.classList.remove('playing');
+      b.innerText = '🔇 Marş';
+      return;
+    }
+    if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+    const notes = new Array(261.63, 329.63, 392.00, 523.25, 392.00, 329.63, 293.66, 349.23, 440.00, 392.00);
+    let i = 0;
+    mPlay = true;
+    b.classList.add('playing');
+    b.innerText = '🔊 Açık';
+    mTimer = setInterval(() => {
+      if (!mPlay) return;
+      const o = actx.createOscillator(), g = actx.createGain();
+      o.type = 'triangle';
+      o.frequency.setValueAtTime(notes[i % notes.length], actx.currentTime);
+      g.gain.setValueAtTime(0.08, actx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, actx.currentTime + 0.35);
+      o.connect(g);
+      g.connect(actx.destination);
+      o.start();
+      o.stop(actx.currentTime + 0.36);
+      i++;
+    }, 380);
+  }
+</script>
+</body>
+</html>
