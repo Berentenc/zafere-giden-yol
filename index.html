@@ -663,6 +663,129 @@
   }
 
   renderProfile();
+<!-- ==================== KOLAY ÜYE KAYIT & GARANTİLİ EXCEL İNDİRME MODÜLÜ ==================== -->
+<style>
+  .easy-reg-box {
+    background: linear-gradient(180deg, #131a2b 0%, #0d121f 100%);
+    border: 1.5px solid #f5b942; border-radius: 14px; padding: 14px; margin: 10px 0;
+  }
+  .easy-reg-box h3 { color: #f5b942; font-size: 15px; margin-bottom: 4px; }
+  .easy-reg-box p { color: #9aa5b8; font-size: 12px; margin-bottom: 10px; }
+  .easy-inp {
+    width: 100%; background: #1a233a; border: 1px solid rgba(255,255,255,0.12);
+    color: #fff; padding: 11px 12px; border-radius: 10px; font-size: 14px;
+    margin-bottom: 8px; box-sizing: border-box;
+  }
+  .easy-inp:focus { outline: none; border-color: #f5b942; }
+  .easy-btn-ok {
+    width: 100%; background: #16a34a; color: #fff; border: none;
+    padding: 12px; border-radius: 10px; font-size: 14px; font-weight: 800; cursor: pointer;
+  }
+  .easy-btn-excel {
+    width: 100%; background: #1d4ed8; color: #fff; border: 1px solid #60a5fa;
+    padding: 11px; border-radius: 10px; font-size: 13px; font-weight: 800;
+    cursor: pointer; margin-top: 8px;
+  }
+</style>
+
+<script>
+  (function() {
+    // 1. Üye Kayıt Formunu Sadeleştirilmiş ve Anlaşılır Hâle Getir
+    const targetSec = document.getElementById('tab-uye') || document.querySelector('.section.active') || document.body;
+    const oldFormCard = targetSec.querySelector('.card');
+
+    const easyBox = document.createElement('div');
+    easyBox.className = 'easy-reg-box';
+    easyBox.innerHTML = `
+      <h3>⚡ Hızlı & Kolay Üye Kaydı (3 Adım)</h3>
+      <p>Sadece aşağıdaki 3 bilgiyi doldurup yeşil butona basın; kaydınız ve mühürlü kartınız anında oluşur.</p>
+      <input class="easy-inp" type="text" id="ezName" placeholder="1. Adınız ve Soyadınız">
+      <input class="easy-inp" type="tel" id="ezPhone" placeholder="2. Telefon Numaranız (05XX XXX XX XX)">
+      <select class="easy-inp" id="ezRole">
+        <option value="İstanbul / Beylikdüzü - Sandık Görevlisi">3. Görev Seçin: Sandık Görevlisi / Müşahit</option>
+        <option value="İstanbul / Beylikdüzü - Saha Gönüllüsü">3. Görev Seçin: Mahalle Saha Gönüllüsü</option>
+        <option value="İstanbul / Beylikdüzü - Gençlik Kolları">3. Görev Seçin: Gençlik Kolları Üyesi</option>
+        <option value="İstanbul / Beylikdüzü - Destekçi Üye">3. Görev Seçin: Teşkilat Destekçi Üyesi</option>
+      </select>
+      <button class="easy-btn-ok" onclick="ezRegister()">✅ KAYDI TAMAMLA (10 Saniye)</button>
+      <button class="easy-btn-excel" onclick="ezExportExcel()">📊 ÜYE LİSTESİNİ EXCEL İNDİR (.CSV)</button>
+      <div id="ezStatus" style="font-size:12px;color:#4ade80;margin-top:8px;font-weight:700;"></div>
+    `;
+
+    if (oldFormCard) {
+      oldFormCard.replaceWith(easyBox);
+    } else {
+      targetSec.prepend(easyBox);
+    }
+  })();
+
+  // Sadeleştirilmiş Kayıt Kontrolü ve Hafıza Kaydı
+  window.ezRegister = function() {
+    const name = document.getElementById('ezName').value.trim();
+    const phone = document.getElementById('ezPhone').value.trim();
+    const roleFull = document.getElementById('ezRole').value;
+
+    if (name.length < 3) {
+      alert('⚠️ Lütfen Adınızı ve Soyadınızı eksiksiz yazınız.');
+      document.getElementById('ezName').focus();
+      return;
+    }
+    if (phone.replace(/\D/g, '').length < 10) {
+      alert('⚠️ Lütfen geçerli bir 10-11 haneli telefon numarası giriniz (Örn: 0532...).');
+      document.getElementById('ezPhone').focus();
+      return;
+    }
+
+    // Yerel üye listesine ekle
+    let uyeler = JSON.parse(localStorage.getItem('zp_uyeler_listesi') || '[]');
+    const yeniKayit = {
+      ad: name,
+      tel: phone,
+      gorev: roleFull,
+      tarih: new Date().toLocaleString('tr-TR')
+    };
+    uyeler.push(yeniKayit);
+    localStorage.setItem('zp_uyeler_listesi', JSON.stringify(uyeler));
+
+    // Varsa dijital kartı güncelle
+    if (document.getElementById('cardName')) document.getElementById('cardName').innerText = name.toUpperCase();
+    if (document.getElementById('cardLocation')) document.getElementById('cardLocation').innerText = roleFull;
+
+    document.getElementById('ezStatus').innerText = `✅ Tebrikler ${name}! Kaydınız alındı (Toplam Kayıt: ${uyeler.length}).`;
+    document.getElementById('ezName').value = '';
+    document.getElementById('ezPhone').value = '';
+  };
+
+  // Telegram WebView Uyumlu Garantili Excel (.CSV) İndirme
+  window.ezExportExcel = function() {
+    let uyeler = JSON.parse(localStorage.getItem('zp_uyeler_listesi') || '[]');
+    if (uyeler.length === 0) {
+      uyeler = [{ ad: 'Örnek Gönüllü', tel: '05000000000', gorev: 'Beylikdüzü - Sandık Görevlisi', tarih: new Date().toLocaleString('tr-TR') }];
+    }
+
+    // Türkçe Excel uyumlu noktalı virgüllü (;) CSV oluştur
+    let csv = "\uFEFFAd Soyad;Telefon;Ilce ve Gorev;Kayit Tarihi\n";
+    uyeler.forEach(u => {
+      csv += `"${u.ad}";"${u.tel}";"${u.gorev}";"${u.tarih}"\n`;
+    });
+
+    // 1. Yöntem: Standart Tarayıcı İndirmesi
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `Teskilat_Uye_Listesi_${new Date().toISOString().slice(0,10)}.csv`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+
+    // 2. Yöntem: Telegram İçindeyse Panoya Kopyala ve Bilgilendir
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(csv).catch(() => {});
+    }
+    const st = document.getElementById('ezStatus');
+    st.innerHTML = `📊 Excel (.CSV) dosyası indirildi! <br><span style="color:#f5b942;font-weight:400;">Not: Telegram içinden açtıysanız ve dosya inmediyse sağ üstteki (⋮) menüden <b>"Tarayıcıda Aç (Open in Browser)"</b> diyerek tek tıkla indirebilirsiniz; ayrıca liste panonuza da kopyalandı.</span>`;
+  };
 </script>
 </body>
 </html>
