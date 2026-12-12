@@ -996,7 +996,18 @@ document.addEventListener('DOMContentLoaded', () => {
       g('czT').value = '';
       await addDoc(collection(db, "zgy_cozum"), { ad: uObj.name, mah, txt, ts: Date.now() });
     };
-  }
+  }});
+</script>
+<style>
+  .nft, #pbox { display: none !important; }
+</style>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const nft = document.querySelector('.nft');
+    const pbox = document.getElementById('pbox');
+    if (nft) nft.remove();
+    if (pbox) pbox.remove();
+ });
 </script>
 </body>
 </html>
