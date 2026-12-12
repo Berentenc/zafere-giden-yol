@@ -1,110 +1,186 @@
-<!DOCTYPE html>
-<html lang="tr">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Zafere Giden Yol | İstanbul Teşkilat Portalı</title>
-  <script src="https://telegram.org"></script>
-  <style>
-    body { font-family: system-ui, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 16px; }
-    .card { background: #1e293b; border: 1px solid #334155; border-radius: 14px; padding: 16px; margin-bottom: 14px; }
-    h1 { font-size: 20px; color: #ef4444; margin: 0 0 6px; }
-    p { font-size: 13px; color: #94a3b8; margin: 0 0 12px; }
-    .tabs { display: flex; gap: 8px; margin-bottom: 14px; }
-    .tab { flex: 1; padding: 10px; border-radius: 10px; border: 1px solid #475569; background: #0f172a; color: #cbd5e1; font-weight: 600; font-size: 13px; cursor: pointer; text-align: center; }
-    .tab.active { background: #dc2626; border-color: #dc2626; color: #fff; }
-    input, select, textarea { width: 100%; box-sizing: border-box; padding: 12px; margin-bottom: 10px; border-radius: 10px; border: 1px solid #475569; background: #0f172a; color: #fff; font-size: 14px; }
-    button.submit { width: 100%; padding: 14px; border: none; border-radius: 10px; background: #dc2626; color: #fff; font-weight: 700; font-size: 15px; cursor: pointer; }
-    .badge { display: inline-block; background: #dc262622; color: #f87171; padding: 4px 10px; border-radius: 99px; font-size: 12px; font-weight: 600; margin-bottom: 8px; }
-    .hidden { display: none; }
-  </style>
-</head>
-<body>
-  <div class="card">
-    <span class="badge">İSTANBUL 39 İLÇE & MAHALLE KOORDİNASYON</span>
-    <h1>ZAFERE GİDEN YOL</h1>
-    <p id="hosgeldin">İstanbul İl, İlçe ve Mahalle Teşkilat Sistemi</p>
-  </div>
+import os
+import json
+import hashlib
+import requests
+import feedparser
+import firebase_admin
+from firebase_admin import credentials, firestore
 
-  <div class="tabs">
-    <div class="tab active" id="tab1" onclick="sekmeSec(1)">🇹🇷 Üye / Görevli Ekle</div>
-    <div class="tab" id="tab2" onclick="sekmeSec(2)">📍 Mahalle Saha Ekle</div>
-  </div>
+BOT_TOKEN = os.environ["BOT_TOKEN"].strip()
+FIREBASE_KEY = json.loads(os.environ["FIREBASE_KEY"])
 
-  <div class="card" id="form1">
-    <h3 style="margin-top:0;font-size:16px;">İlçe & Mahalle Teşkilat Kaydı</h3>
-    <input type="text" id="adSoyad" placeholder="Adınız Soyadınız" />
-    <select id="ilce1"></select>
-    <input type="text" id="mahalle1" placeholder="Mahalle Adı (Örn: Adnan Kahveci Mah.)" />
-    <select id="birim">
-      <option value="Mahalle Sorumlusu / Temsilcisi">Mahalle Sorumlusu / Temsilcisi</option>
-      <option value="Sandık Güvenliği & Müşahit">Sandık Güvenliği & Müşahit</option>
-      <option value="Saha & Stand Çalışması">Saha & Stand Çalışması</option>
-      <option value="Sosyal Medya & Dijital Ekip">Sosyal Medya & Dijital Ekip</option>
-      <option value="Gençlik Kolları">Gençlik Kolları</option>
-    </select>
-    <button class="submit" onclick="kayitGonder('uye_kayit')">Teşkilat Kaydını Gönder</button>
-  </div>
+GRUP_ID = -1005941009301
+DUYURU_KONU_ID = 4
+GOREV_KONU_ID = 6
 
-  <div class="card hidden" id="form2">
-    <h3 style="margin-top:0;font-size:16px;">Mahalle Faaliyet / Saha Bildirimi</h3>
-    <select id="ilce2"></select>
-    <input type="text" id="mahalle2" placeholder="Mahalle Adı" />
-    <textarea id="sahaNotu" rows="3" placeholder="Mahalledeki çalışma, etkinlik, stand veya ihtiyaç bilgisini yazın..."></textarea>
-    <button class="submit" onclick="kayitGonder('saha_ekleme')">Mahalle Verisini Sisteme Ekle</button>
-  </div>
+cred = credentials.Certificate(FIREBASE_KEY)
+firebase_admin.initialize_app(cred)
+db = firestore.client()
 
-  <script>
-    const ilceler = [
-      "Adalar","Arnavutköy","Ataşehir","Avcılar","Bağcılar","Bahçelievler","Bakırköy",
-      "Başakşehir","Bayrampaşa","Beşiktaş","Beykoz","Beylikdüzü","Beyoğlu","Büyükçekmece",
-      "Çatalca","Çekmeköy","Esenler","Esenyurt","Eyüpsultan","Fatih","Gaziosmanpaşa",
-      "Güngören","Kadıköy","Kağıthane","Kartal","Küçükçekmece","Maltepe","Pendik",
-      "Sancaktepe","Sarıyer","Silivri","Sultanbeyli","Sultangazi","Şile","Şişli",
-      "Tuzla","Ümraniye","Üsküdar","Zeytinburnu"
-    ];
+TG_HOST = "api" + ".telegram.org"
+TG_BASE = f"https://{TG_HOST}/bot{BOT_TOKEN}"
 
-    ["ilce1", "ilce2"].forEach(id => {
-      const sel = document.getElementById(id);
-      ilceler.forEach(ilce => {
-        const opt = document.createElement("option");
-        opt.value = ilce;
-        opt.text = "İstanbul / " + ilce;
-        if (ilce === "Beylikdüzü") opt.selected = true;
-        sel.appendChild(opt);
-      });
-    });
+HOST_NEWS = "news" + ".google.com"
+PATH_NEWS = "/rss/search?hl=tr&gl=TR&ceid=TR:tr&q="
+HOST_YT = "www" + ".youtube.com"
 
-    function sekmeSec(no) {
-      document.getElementById("tab1").classList.toggle("active", no === 1);
-      document.getElementById("tab2").classList.toggle("active", no === 2);
-      document.getElementById("form1").classList.toggle("hidden", no !== 1);
-      document.getElementById("form2").classList.toggle("hidden", no !== 2);
-    }
+KAYNAKLAR = [
+    ("HABER", f"https://{HOST_NEWS}{PATH_NEWS}Zafer+Partisi"),
+    ("HABER", f"https://{HOST_NEWS}{PATH_NEWS}%C3%9Cmit+%C3%9Czda%C4%9F"),
+    ("VIDEO", f"https://{HOST_YT}/feeds/videos.xml?channel_id=UC5V_B3yrvJyHVjfJFefXIyw")
+]
 
-    const tg = window.Telegram.WebApp;
-    tg.expand();
-    if (tg.initDataUnsafe && tg.initDataUnsafe.user) {
-      document.getElementById("hosgeldin").innerText = "Hoş geldin, " + tg.initDataUnsafe.user.first_name;
-    }
+def tg_istek(metod, veri):
+    return requests.post(f"{TG_BASE}/{metod}", json=veri).json()
 
-    function kayitGonder(tip) {
-      if (tip === "uye_kayit") {
-        const ad = document.getElementById("adSoyad").value.trim();
-        const ilce = document.getElementById("ilce1").value;
-        const mahalle = document.getElementById("mahalle1").value.trim();
-        const birim = document.getElementById("birim").value;
-        if (!ad || !mahalle) { alert("Lütfen ad soyad ve mahalle alanlarını doldurun."); return; }
-        tg.sendData(JSON.stringify({ tip, ad, ilce, mahalle, birim }));
-      } else {
-        const ilce = document.getElementById("ilce2").value;
-        const mahalle = document.getElementById("mahalle2").value.trim();
-        const not = document.getElementById("sahaNotu").value.trim();
-        if (!mahalle || !not) { alert("Lütfen mahalle adı ve saha notunu doldurun."); return; }
-        tg.sendData(JSON.stringify({ tip, ilce, mahalle, not }));
-      }
-      tg.close();
-    }
-  </script>
-</body>
-</html>
+def konu_id_al():
+    ref = db.collection("ayarlar").document("konular")
+    doc = ref.get()
+    if doc.exists and "haber_konu_id" in doc.to_dict():
+        return doc.to_dict()["haber_konu_id"]
+    yanit = tg_istek("createForumTopic", {
+        "chat_id": GRUP_ID,
+        "name": "🔴 Canlı Haber & Medya (Otomatik)"
+    })
+    if yanit.get("ok"):
+        tid = yanit["result"]["message_thread_id"]
+        ref.set({"haber_konu_id": tid})
+        return tid
+    return None
+
+def haber_ve_medya_tara(konu_id):
+    for tur, url in KAYNAKLAR:
+        akis = feedparser.parse(url)
+        for oge in akis.entries[:5]:
+            hid = hashlib.md5(oge.link.encode()).hexdigest()
+            doc_ref = db.collection("haberler_v3").document(hid)
+            if not doc_ref.get().exists:
+                etiket_baslik = "🎥 <b>RESMİ VİDEO & YAYIN</b>" if tur == "VIDEO" else "🔥 <b>ZAFERE GİDEN YOL | ANLIK HABER</b>"
+                mesaj = (
+                    f"{etiket_baslik}\n"
+                    f"━━━━━━━━━━━━━━━━━━━━\n"
+                    f"📰 <b>{oge.title}</b>\n\n"
+                    f"🔗 <a href='{oge.link}'>İçeriği ve Kaynağı Aç</a>\n"
+                    f"🏷 #ZaferPartisi #ZafereGidenYol"
+                )
+                veri = {"chat_id": GRUP_ID, "text": mesaj, "parse_mode": "HTML"}
+                if konu_id:
+                    veri["message_thread_id"] = konu_id
+                if tg_istek("sendMessage", veri).get("ok"):
+                    doc_ref.set({
+                        "tur": tur,
+                        "baslik": oge.title,
+                        "link": oge.link,
+                        "tarih": firestore.SERVER_TIMESTAMP
+                    })
+
+def gelen_mesajlari_isle():
+    ayar_ref = db.collection("ayarlar").document("telegram_offset")
+    son_id = ayar_ref.get().to_dict().get("offset", 0) if ayar_ref.exists else 0
+    yanit = tg_istek("getUpdates", {"offset": son_id + 1, "timeout": 5})
+    if not yanit.get("ok"):
+        return
+
+    yeni_son_id = son_id
+    for guncelleme in yanit.get("result", []):
+        yeni_son_id = max(yeni_son_id, guncelleme["update_id"])
+        msj = guncelleme.get("message", {})
+        metin = msj.get("text", "")
+        chat_id = msj.get("chat", {}).get("id")
+        user_id = msj.get("from", {}).get("id")
+        gonderen = msj.get("from", {}).get("first_name", "Üye")
+
+        # 1. Mini App'ten Gelen İstanbul İlçe/Mahalle Kayıtları
+        web_data = msj.get("web_app_data", {}).get("data")
+        if web_data:
+            veri = json.loads(web_data)
+            ilce = veri.get("ilce", "Belirtilmedi")
+            mahalle = veri.get("mahalle", "Belirtilmedi")
+            if veri.get("tip") == "uye_kayit":
+                db.collection("istanbul_teskilat").document(ilce).collection("uyeler").add({
+                    "ad": veri.get("ad"),
+                    "mahalle": mahalle,
+                    "birim": veri.get("birim"),
+                    "telegram_id": user_id,
+                    "tarih": firestore.SERVER_TIMESTAMP
+                })
+                bilgi = (
+                    f"🇹🇷 <b>YENİ TEŞKİLAT KAYDI (İSTANBUL)</b>\n"
+                    f"━━━━━━━━━━━━━━━━━━━━\n"
+                    f"📍 <b>İlçe / Mahalle:</b> {ilce} / {mahalle}\n"
+                    f"👤 <b>Ad Soyad:</b> {veri.get('ad')}\n"
+                    f"🛡 <b>Görev:</b> {veri.get('birim')}"
+                )
+                tg_istek("sendMessage", {"chat_id": GRUP_ID, "text": bilgi, "parse_mode": "HTML"})
+            elif veri.get("tip") == "saha_ekleme":
+                db.collection("istanbul_teskilat").document(ilce).collection("saha_raporlari").add({
+                    "mahalle": mahalle,
+                    "not": veri.get("not"),
+                    "ekleyen": gonderen,
+                    "tarih": firestore.SERVER_TIMESTAMP
+                })
+                bilgi = (
+                    f"📍 <b>MAHALLE SAHA BİLDİRİMİ</b>\n"
+                    f"━━━━━━━━━━━━━━━━━━━━\n"
+                    f"🏙 <b>İlçe / Mahalle:</b> {ilce} / {mahalle}\n"
+                    f"📝 <b>Not:</b> {veri.get('not')}\n"
+                    f"👤 <b>Bildiren:</b> {gonderen}"
+                )
+                tg_istek("sendMessage", {"chat_id": GRUP_ID, "text": bilgi, "parse_mode": "HTML"})
+            continue
+
+        # 2. Grup İçi Yönetici Komutları
+        if chat_id != GRUP_ID or not metin.startswith(("/toplanti", "/gorev")):
+            continue
+
+        uye = tg_istek("getChatMember", {"chat_id": GRUP_ID, "user_id": user_id})
+        if uye.get("result", {}).get("status") not in ["creator", "administrator"]:
+            continue
+
+        if metin.startswith("/toplanti "):
+            icerik = metin.replace("/toplanti ", "", 1)
+            duyuru = (
+                f"📢 <b>RESMİ TOPLANTI & KURUL ÇAĞRISI</b>\n"
+                f"━━━━━━━━━━━━━━━━━━━━\n"
+                f"📌 {icerik}\n\n"
+                f"✅ <i>Tüm teşkilat mensuplarımızın katılımı önemle rica olunur.</i>"
+            )
+            res = tg_istek("sendMessage", {
+                "chat_id": GRUP_ID,
+                "message_thread_id": DUYURU_KONU_ID,
+                "text": duyuru,
+                "parse_mode": "HTML"
+            })
+            if res.get("ok"):
+                tg_istek("pinChatMessage", {
+                    "chat_id": GRUP_ID,
+                    "message_id": res["result"]["message_id"]
+                })
+                db.collection("duyurular").add({"metin": icerik, "tarih": firestore.SERVER_TIMESTAMP})
+
+        elif metin.startswith("/gorev "):
+            icerik = metin.replace("/gorev ", "", 1)
+            gorev_msj = (
+                f"🚀 <b>DİJİTAL SEFERBERLİK & ETİKET GÖREVİ</b>\n"
+                f"━━━━━━━━━━━━━━━━━━━━\n"
+                f"🎯 {icerik}\n\n"
+                f"⚡ <i>Beğen, Retweetle, Yorum Yap ve Gruba Bildir!</i>"
+            )
+            tg_istek("sendMessage", {
+                "chat_id": GRUP_ID,
+                "message_thread_id": GOREV_KONU_ID,
+                "text": gorev_msj,
+                "parse_mode": "HTML"
+            })
+            db.collection("gorevler").add({"metin": icerik, "tarih": firestore.SERVER_TIMESTAMP})
+
+    if yeni_son_id > son_id:
+        ayar_ref.set({"offset": yeni_son_id})
+
+def main():
+    konu_id = konu_id_al()
+    haber_ve_medya_tara(konu_id)
+    gelen_mesajlari_isle()
+
+if __name__ == "__main__":
+    main()
