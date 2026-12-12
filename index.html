@@ -668,6 +668,122 @@ document.addEventListener('DOMContentLoaded', () => {
     };
   }
 </script>
+ <script type="module">
+  const ver = "10.12.2";
+  const base = ["https:", "", "https://gstatic.com", "firebasejs", ver].join("/");
+  const { initializeApp } = await import(base + "/firebase-app.js");
+  const { getFirestore, collection, addDoc, onSnapshot, query, orderBy, limit, deleteDoc, doc, updateDoc } = await import(base + "/firebase-firestore.js");
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyAu-sHE083xIHruPRFrN6RQJQzAJgHsXzA",
+    authDomain: "https://firebaseapp.com",
+    projectId: "zafere-giden-yol",
+    storageBucket: "zafere-giden-yol.firebasestorage.app",
+    messagingSenderId: "913871379960",
+    appId: "1:913871379960:web:37d7b52b97280f3abeca0d",
+    measurementId: "G-X2KNQRKWVM"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+  const g = id => document.getElementById(id);
+  let cloudUyeler = [];
+
+  onSnapshot(query(collection(db, "zgy_uyeler"), orderBy("ts", "desc")), snap => {
+    cloudUyeler = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    renderCloudAdmin();
+  });
+
+  function renderCloudAdmin() {
+    const box = g('admList');
+    if (!box) return;
+    if (!cloudUyeler.length) {
+      box.innerHTML = '<div style="color:#9aa5b8;font-size:12px;">Bulut veritabanında henüz kayıt yok.</div>';
+      return;
+    }
+    box.innerHTML = `<div style="color:#4ade80;font-size:12px;font-weight:800;margin-bottom:8px;">☁️ Canlı Bulut Havuzu: ${cloudUyeler.length} Üye</div>` +
+      cloudUyeler.map((u, i) => `
+        <div class="item" style="${u.banned ? 'opacity:.5;border-left-color:#dc2626;' : ''}">
+          <b>${i + 1}. ${u.ad} (${u.mah})</b>
+          <div style="font-size:11px;color:#9aa5b8;margin:3px 0;">📞 ${u.tel} • ${u.gor}</div>
+          <div style="margin-top:5px;">
+            <button class="btn bsm" style="background:#2563eb;" onclick="fbEdit('${u.id}','${u.ad.replace(/'/g,"")}','${u.tel}')">✏️</button>
+            <button class="btn bsm" style="background:#7f1d1d;" onclick="fbBan('${u.id}',${!!u.banned})">${u.banned ? '✅' : '🚫'}</button>
+            <button class="btn bsm" style="background:#dc2626;" onclick="fbDel('${u.id}')">🗑️</button>
+          </div>
+        </div>
+      `).join('');
+  }
+
+  window.fbEdit = async (id, ad, tel) => {
+    const yeniAd = prompt("Ad Soyad Düzelt:", ad); if (!yeniAd) return;
+    const yeniTel = prompt("Telefon Düzelt:", tel); if (!yeniTel) return;
+    await updateDoc(doc(db, "zgy_uyeler", id), { ad: yeniAd.trim(), tel: yeniTel.trim() });
+  };
+  window.fbBan = async (id, durum) => { await updateDoc(doc(db, "zgy_uyeler", id), { banned: !durum }); };
+  window.fbDel = async (id) => { if (confirm("Silmek istiyor musunuz?")) await deleteDoc(doc(db, "zgy_uyeler", id)); };
+
+  if (g('btnReg')) {
+    g('btnReg').onclick = async () => {
+      const n = g('uName').value.trim(), p = g('uPhone').value.trim(), m = g('uMah').value, r = g('uRole').value;
+      if (cloudUyeler.some(x => x.tel === p && x.banned)) return alert("🚫 Bu numara engellenmiştir.");
+      if (n.length < 3 || p.replace(/\D/g, '').length < 10 || !m) return alert("⚠️ Ad, Telefon ve Mahalle bilgilerini eksiksiz doldurun.");
+      const uObj = JSON.parse(localStorage.getItem('z_u') || '{"ser":"ZFR-1001"}');
+      uObj.name = n; uObj.role = 'Beylikdüzü / ' + m + ' • ' + r;
+      localStorage.setItem('z_u', JSON.stringify(uObj));
+      if (g('cnam')) g('cnam').textContent = n.toUpperCase();
+      if (g('cloc')) g('cloc').textContent = uObj.role;
+      await addDoc(collection(db, "zgy_uyeler"), { ad: n, tel: p, mah: m, gor: r, tar: new Date().toLocaleString('tr-TR'), ts: Date.now(), banned: false });
+      const zfr = ['https:','','zaferpartisi.org.tr','online-uyelik'].join('/');
+      g('rmsg').innerHTML = `✅ <b>${m}</b> kaydınız bulut sistemine işlendi! <button class="btn bgold bsm" style="margin-top:6px;" onclick="window.open('${zfr}','_blank')">🏛️ Resmi Üyeliğe Git</button>`;
+      g('uName').value = ''; g('uPhone').value = ''; g('uMah').value = '';
+    };
+  }
+
+  if (g('btnExcel')) {
+    g('btnExcel').onclick = () => {
+      if (!cloudUyeler.length) return alert("İndirilecek bulut kaydı yok.");
+      let csv = "\uFEFFSira;Ad Soyad;Telefon;Beylikduzu Mahallesi;Gorev;Kayit Tarihi\n" +
+        cloudUyeler.map((u, i) => `"${i + 1}";"${u.ad}";"${u.tel}";"${u.mah}";"${u.gor}";"${u.tar}"`).join('\n');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
+      a.download = 'Beylikduzu_Ortak_Uyeler.csv';
+      a.click();
+      if (navigator.clipboard) navigator.clipboard.writeText(csv).catch(() => {});
+      alert(`📊 Ortak Excel listesi (${cloudUyeler.length} üye) indirildi!`);
+    };
+  }
+
+  onSnapshot(query(collection(db, "zgy_sohbet"), orderBy("ts", "asc"), limit(40)), snap => {
+    const box = g('cbox'); if (!box) return;
+    box.innerHTML = '<div class="cmsg"><b style="color:#f5b942;display:block;font-size:11px;">Karargâh Canlı Hat</b>Tüm üyelerle anlık ortak sohbet aktif!</div>' +
+      snap.docs.map(d => { const m = d.data(); return `<div class="cmsg"><b style="color:#f5b942;display:block;font-size:11px;">${m.ad} (${m.saat || ''})</b>${(m.txt || '').replace(/</g, '&lt;')}</div>`; }).join('');
+    box.scrollTop = box.scrollHeight;
+  });
+
+  if (g('btnChat')) {
+    g('btnChat').onclick = async () => {
+      const inp = g('cinp'), txt = inp.value.trim(); if (!txt) return;
+      const uObj = JSON.parse(localStorage.getItem('z_u') || '{"name":"Gönüllü Üye"}');
+      inp.value = '';
+      await addDoc(collection(db, "zgy_sohbet"), { ad: uObj.name, txt, saat: new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' }), ts: Date.now() });
+    };
+  }
+
+  onSnapshot(query(collection(db, "zgy_cozum"), orderBy("ts", "desc"), limit(25)), snap => {
+    const box = g('czList'); if (!box) return;
+    box.innerHTML = snap.docs.map(d => { const c = d.data(); return `<div class="item"><b>🆘 ${c.mah}</b><div style="margin:4px 0;">${(c.txt || '').replace(/</g, '&lt;')}</div><div class="meta"><span>${c.ad}</span><span style="color:#4ade80;">✅ BULUTTA KAYITLI</span></div></div>`; }).join('') || box.innerHTML;
+  });
+
+  if (g('btnCoz')) {
+    g('btnCoz').onclick = async () => {
+      const mah = g('czM').value, txt = g('czT').value.trim(); if (!txt) return;
+      const uObj = JSON.parse(localStorage.getItem('z_u') || '{"name":"Beylikdüzü Sakini"}');
+      g('czT').value = '';
+      await addDoc(collection(db, "zgy_cozum"), { ad: uObj.name, mah, txt, ts: Date.now() });
+    };
+  }
+</script>
 </body>
 </html>
 
