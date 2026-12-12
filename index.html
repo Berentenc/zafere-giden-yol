@@ -3,140 +3,94 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Dijital Teşkilat Karargâhı | Tam Sürüm</title>
-<script src="https://telegram.org"></script>
+<title>Zafere Giden Yol | Dijital Karargâh</title>
 <style>
   :root {
-    --bg: #080b12;
-    --card: #111726;
-    --card2: #182035;
-    --red: #e30a17;
-    --red-dark: #9e0610;
-    --gold: #f5b942;
-    --text: #f3f5f8;
-    --muted: #9aa5b8;
-    --green: #16a34a;
-    --border: rgba(255,255,255,0.08);
+    --bg: #080b12; --card: #111726; --card2: #182035;
+    --red: #e30a17; --gold: #f5b942; --text: #f3f5f8; --muted: #9aa5b8; --green: #16a34a;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-  body { background: var(--bg); color: var(--text); padding-bottom: 85px; overflow-x: hidden; }
-  
-  /* Üst Karargâh & Marş Barı */
+  body { background: var(--bg); color: var(--text); padding-bottom: 80px; overflow-x: hidden; }
+
   .topbar {
-    position: sticky; top: 0; z-index: 90;
-    background: linear-gradient(180deg, #0e1320 0%, rgba(14,19,32,0.95) 100%);
-    backdrop-filter: blur(10px);
-    padding: 12px 14px; border-bottom: 1px solid var(--border);
+    position: sticky; top: 0; z-index: 90; background: #0e1320;
+    padding: 11px 14px; border-bottom: 1px solid rgba(255,255,255,0.08);
     display: flex; align-items: center; justify-content: space-between;
   }
   .brand { display: flex; align-items: center; gap: 10px; }
   .emblem {
-    width: 38px; height: 38px; border-radius: 50%;
-    background: radial-gradient(circle, var(--red) 0%, var(--red-dark) 100%);
+    width: 36px; height: 36px; border-radius: 50%; background: var(--red);
     border: 2px solid var(--gold); display: flex; align-items: center; justify-content: center;
-    font-weight: 900; font-size: 16px; color: #fff; box-shadow: 0 0 15px rgba(227,10,23,0.5);
+    font-weight: 900; font-size: 14px; color: #fff;
   }
-  .brand-title h1 { font-size: 15px; font-weight: 800; letter-spacing: 0.4px; }
-  .brand-title span { font-size: 11px; color: var(--gold); display: block; }
-  
+  .brand h1 { font-size: 14px; font-weight: 800; }
+  .brand span { font-size: 11px; color: var(--gold); display: block; }
+
   .audio-btn {
     background: var(--card2); border: 1px solid var(--gold); color: var(--gold);
-    padding: 6px 11px; border-radius: 20px; font-size: 12px; font-weight: 700;
-    cursor: pointer; display: flex; align-items: center; gap: 5px;
+    padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; cursor: pointer;
   }
-  .audio-btn.playing { background: var(--red); color: #fff; border-color: #fff; animation: pulse 1.5s infinite; }
-  @keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.04)} }
+  .audio-btn.playing { background: var(--red); color: #fff; border-color: #fff; }
 
-  /* Kayan Reklam / Sponsor Billboard Panosu */
   .billboard {
-    background: linear-gradient(90deg, #1b1216, #26141a, #1b1216);
-    border-bottom: 1px solid rgba(245,185,66,0.3);
-    padding: 7px 0; overflow: hidden; white-space: nowrap; font-size: 12px;
+    background: #240c11; border-bottom: 1px solid rgba(245,185,66,0.3);
+    padding: 6px 0; overflow: hidden; white-space: nowrap; font-size: 12px; color: var(--gold); font-weight: 700;
   }
-  .marquee { display: inline-block; padding-left: 100%; animation: scrollText 22s linear infinite; color: var(--gold); font-weight: 600; }
-  @keyframes scrollText { 0%{transform:translateX(0)} 100%{transform:translateX(-100%)} }
+  .marquee { display: inline-block; padding-left: 100%; animation: marq 22s linear infinite; }
+  @keyframes marq { 0%{transform:translateX(0)} 100%{transform:translateX(-100%)} }
 
-  /* Üst Özet Sayaçlar */
-  .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 12px; }
-  .stat-box { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 10px 8px; text-align: center; }
-  .stat-box b { font-size: 17px; color: var(--gold); display: block; }
-  .stat-box span { font-size: 10px; color: var(--muted); text-transform: uppercase; }
-
-  /* Üst Yatay Kategori Sekmeleri */
-  .nav-tabs {
-    display: flex; gap: 6px; overflow-x: auto; padding: 4px 12px 12px;
-    scrollbar-width: none;
-  }
+  .nav-tabs { display: flex; gap: 6px; overflow-x: auto; padding: 10px 12px; scrollbar-width: none; }
   .nav-tabs::-webkit-scrollbar { display: none; }
   .tab-btn {
-    background: var(--card); color: var(--muted); border: 1px solid var(--border);
-    padding: 9px 14px; border-radius: 10px; font-size: 12px; font-weight: 700;
-    white-space: nowrap; cursor: pointer; transition: 0.2s;
+    background: var(--card); color: var(--muted); border: 1px solid rgba(255,255,255,0.08);
+    padding: 8px 13px; border-radius: 10px; font-size: 12px; font-weight: 700; white-space: nowrap; cursor: pointer;
   }
-  .tab-btn.active { background: var(--red); color: #fff; border-color: var(--red); box-shadow: 0 4px 12px rgba(227,10,23,0.35); }
+  .tab-btn.active { background: var(--red); color: #fff; border-color: var(--red); }
 
-  /* Bölümler ve Kartlar */
-  .section { display: none; padding: 0 12px; animation: fadeIn 0.25s ease; }
+  .section { display: none; padding: 0 12px; }
   .section.active { display: block; }
-  @keyframes fadeIn { from{opacity:0;transform:translateY(5px)} to{opacity:1;transform:translateY(0)} }
 
-  .card {
-    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
-    padding: 14px; margin-bottom: 12px;
-  }
-  .card h2 { font-size: 15px; margin-bottom: 8px; color: #fff; display: flex; align-items: center; justify-content: space-between; }
-  .card p { font-size: 12.5px; color: var(--muted); line-height: 1.45; margin-bottom: 10px; }
+  .card { background: var(--card); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 14px; margin-bottom: 12px; }
+  .card h2 { font-size: 15px; margin-bottom: 6px; color: #fff; }
+  .card p { font-size: 12px; color: var(--muted); margin-bottom: 10px; line-height: 1.4; }
 
-  /* Form Elemanları */
-  input, select, textarea {
-    width: 100%; background: var(--card2); border: 1px solid var(--border);
-    color: #fff; padding: 10px 12px; border-radius: 10px; font-size: 13px; margin-bottom: 9px;
+  input, select {
+    width: 100%; background: var(--card2); border: 1px solid rgba(255,255,255,0.12);
+    color: #fff; padding: 11px; border-radius: 10px; font-size: 14px; margin-bottom: 8px;
   }
-  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--gold); }
+  input:focus, select:focus { outline: none; border-color: var(--gold); }
   .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 
   .btn {
     width: 100%; background: var(--red); color: #fff; border: none;
-    padding: 11px; border-radius: 10px; font-size: 13px; font-weight: 800;
-    cursor: pointer; transition: 0.2s;
+    padding: 12px; border-radius: 10px; font-size: 13.5px; font-weight: 800; cursor: pointer;
   }
-  .btn:active { transform: scale(0.98); }
   .btn-gold { background: linear-gradient(135deg, #f5b942, #d99316); color: #111; }
-  .btn-outline { background: transparent; border: 1px solid var(--gold); color: var(--gold); }
-  .btn-sm { padding: 6px 10px; font-size: 11px; width: auto; border-radius: 8px; }
+  .btn-green { background: var(--green); color: #fff; }
+  .btn-blue { background: #1d4ed8; color: #fff; margin-top: 8px; }
+  .btn-sm { padding: 7px 11px; font-size: 12px; width: auto; border-radius: 8px; }
 
-  /* Mühürlü NFT / Hatıra Kartı */
   .nft-card {
     background: radial-gradient(circle at top right, #3a0d14 0%, #0d1322 65%);
-    border: 2px solid var(--gold); border-radius: 16px; padding: 16px;
-    position: relative; overflow: hidden; margin-bottom: 12px;
-    box-shadow: 0 8px 25px rgba(0,0,0,0.6);
+    border: 2px solid var(--gold); border-radius: 16px; padding: 15px; position: relative; margin-bottom: 12px;
   }
   .nft-seal {
-    position: absolute; right: 14px; bottom: 14px; width: 54px; height: 54px;
-    border-radius: 50%; border: 2px dashed var(--gold); color: var(--gold);
-    display: flex; align-items: center; justify-content: center; font-size: 9px;
-    font-weight: 900; text-align: center; transform: rotate(-12deg); opacity: 0.85;
+    position: absolute; right: 14px; bottom: 14px; width: 52px; height: 52px; border-radius: 50%;
+    border: 2px dashed var(--gold); color: var(--gold); display: flex; align-items: center; justify-content: center;
+    font-size: 8.5px; font-weight: 900; text-align: center; transform: rotate(-12deg);
   }
-  .badge {
-    display: inline-block; padding: 3px 8px; border-radius: 6px;
-    font-size: 10px; font-weight: 800; background: rgba(245,185,66,0.15); color: var(--gold);
-  }
-  .list-item {
-    background: var(--card2); border-radius: 10px; padding: 11px; margin-bottom: 8px;
-    border-left: 3px solid var(--red);
-  }
-  .list-item.gold-border { border-left-color: var(--gold); }
-  .list-item.green-border { border-left-color: var(--green); }
-  .meta { font-size: 11px; color: var(--muted); margin-top: 4px; display: flex; justify-content: space-between; align-items: center; }
+  .list-item { background: var(--card2); border-left: 3px solid var(--gold); border-radius: 10px; padding: 10px; margin-bottom: 8px; font-size: 12.5px; }
+  .meta { font-size: 11px; color: var(--muted); margin-top: 5px; display: flex; justify-content: space-between; align-items: center; }
 
-  /* Alt Sabit Bar */
+  .chat-box { height: 280px; overflow-y: auto; background: #0b0f1a; border-radius: 10px; padding: 10px; margin-bottom: 10px; border: 1px solid rgba(255,255,255,0.08); }
+  .chat-msg { background: var(--card2); padding: 8px 10px; border-radius: 10px; margin-bottom: 8px; font-size: 13px; }
+  .chat-msg b { color: var(--gold); font-size: 11.5px; display: block; margin-bottom: 2px; }
+
   .bottom-bar {
     position: fixed; bottom: 0; left: 0; right: 0; background: #0c101b;
-    border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(5, 1fr);
-    padding: 6px 4px; z-index: 95;
+    border-top: 1px solid rgba(255,255,255,0.1); display: grid; grid-template-columns: repeat(6, 1fr); padding: 6px 2px; z-index: 95;
   }
-  .b-item { text-align: center; color: var(--muted); font-size: 10px; cursor: pointer; padding: 4px 0; }
+  .b-item { text-align: center; color: var(--muted); font-size: 10px; cursor: pointer; padding: 3px 0; }
   .b-item.active { color: var(--gold); font-weight: 700; }
   .b-item span { display: block; font-size: 16px; margin-bottom: 2px; }
 </style>
@@ -146,647 +100,350 @@
 <div class="topbar">
   <div class="brand">
     <div class="emblem">ZP</div>
-    <div class="brand-title">
+    <div>
       <h1>DİJİTAL KARARGÂH</h1>
-      <span id="userRankBadge">Rütbe: Gönüllü Nefer • 0 Puan</span>
+      <span id="rankText">Rütbe: Gönüllü Nefer • 0 Puan</span>
     </div>
   </div>
   <button class="audio-btn" id="marsBtn" onclick="toggleMars()">🔇 Marş Çal</button>
 </div>
 
 <div class="billboard">
-  <div class="marquee" id="billboardText">
-    📢 SPONSOR PANOSU: Beylikdüzü & İstanbul Gençlik Spor Turnuvası Kayıtları Başladı! • Hukuk & Sandık Güvenliği Eğitimleri Her Cumartesi • İş & Esnaf Dayanışma Ağı Aktif!
-  </div>
-</div>
-
-<div class="stats-grid">
-  <div class="stat-box"><b id="statMembers">1.482</b><span>Aktif Gönüllü</span></div>
-  <div class="stat-box"><b id="statEvents">24</b><span>Spor & Eğitim</span></div>
-  <div class="stat-box"><b id="statJobs">19</b><span>İş & Dayanışma</span></div>
+  <div class="marquee" id="billboardText">📢 SPONSOR PANOSU: Beylikdüzü & İstanbul Spor Turnuvaları, Gönüllü Eğitimler, İş Dayanışma Ağı ve Resmi Üyelik Yönlendirmesi Aktif!</div>
 </div>
 
 <div class="nav-tabs">
-  <button class="tab-btn active" onclick="openTab('tab-uye', this)">🪪 Üye & Kartım</button>
-  <button class="tab-btn" onclick="openTab('tab-spor', this)">⚽ Spor & Eğitim</button>
-  <button class="tab-btn" onclick="openTab('tab-is', this)">💼 İş & Dayanışma</button>
-  <button class="tab-btn" onclick="openTab('tab-etkinlik', this)">🎉 Etkinlik & Eğlence</button>
-  <button class="tab-btn" onclick="openTab('tab-sponsor', this)">📢 Sponsor & Pano</button>
-  <button class="tab-btn" onclick="openTab('tab-lig', this)">🏆 Davet Ligi</button>
+  <button class="tab-btn active" onclick="openTab('tab-uye', 0)">🪪 Üye & Kart</button>
+  <button class="tab-btn" onclick="openTab('tab-chat', 1)">💬 Sohbet</button>
+  <button class="tab-btn" onclick="openTab('tab-spor', 2)">⚽ Spor/Eğt</button>
+  <button class="tab-btn" onclick="openTab('tab-is', 3)">💼 İş Ağı</button>
+  <button class="tab-btn" onclick="openTab('tab-etkinlik', 4)">🎉 Etkinlik</button>
+  <button class="tab-btn" onclick="openTab('tab-sponsor', 5)">🇹🇷 Resmi/Sp</button>
 </div>
-<!-- 1. SEKME: ÜYE KAYIT, MÜHÜRLÜ DİJİTAL KART & SANDIK GÖREVİ -->
+
+<!-- 1. KOLAY ÜYE KAYIT, KART İNDİRME & RESMİ YÖNLENDİRME -->
 <div id="tab-uye" class="section active">
-  <div class="nft-card" id="nftCardBox">
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-      <span class="badge">RESMİ TEŞKİLAT BERATI</span>
-      <span style="font-size:11px; color:var(--gold); font-weight:800;" id="cardSerial">#ZFR-0001</span>
+  <div class="nft-card">
+    <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--gold);font-weight:800;margin-bottom:6px;">
+      <span>RESMİ TEŞKİLAT BERATI</span>
+      <span id="cardSerial">#ZFR-1001</span>
     </div>
-    <h3 style="font-size:18px; color:#fff; margin-bottom:4px;" id="cardName">İSİMSİZ GÖNÜLLÜ</h3>
-    <p style="font-size:12px; color:var(--gold); margin-bottom:8px;" id="cardLocation">İstanbul / Beylikdüzü • Saha & Sandık Görevlisi</p>
-    <p style="font-size:11px; color:#d1d5db; font-style:italic; max-width:80%;">
-      "Vatanını en çok seven, görevini en iyi yapandır."
-    </p>
+    <h3 style="font-size:18px;color:#fff;margin-bottom:4px;" id="cardName">GÖNÜLLÜ ÜYE</h3>
+    <p style="font-size:12px;color:var(--gold);margin-bottom:6px;" id="cardLoc">İstanbul / Beylikdüzü • Sandık Görevlisi</p>
+    <p style="font-size:11px;color:#d1d5db;font-style:italic;max-width:78%;">"Vatanını en çok seven, görevini en iyi yapandır."</p>
     <div class="nft-seal">MÜHÜRLÜ<br>DİJİTAL<br>KART</div>
-    <div style="margin-top:12px; display:flex; gap:8px;">
+    <div style="display:flex;gap:8px;margin-top:10px;">
       <button class="btn btn-gold btn-sm" onclick="downloadCard()">📥 Kartı İndir (PNG)</button>
-      <button class="btn btn-outline btn-sm" onclick="likeCard()">🔥 Alkışla (<span id="cardLikes">48</span>)</button>
+      <button class="btn btn-sm" style="background:#1e293b;border:1px solid var(--gold);color:var(--gold);" onclick="likeCard()">🔥 Alkışla (<span id="likeCount">48</span>)</button>
     </div>
+  </div>
+
+  <div id="cardPreviewBox" class="card" style="display:none;text-align:center;">
+    <p style="color:var(--gold);font-weight:700;">Resmin üzerine basılı tutup "Resmi Kaydet" diyerek galerinize alabilirsiniz:</p>
+    <img id="cardPreviewImg" style="width:100%;border-radius:10px;border:1px solid var(--gold);" />
   </div>
 
   <div class="card">
-    <h2>🪪 Teşkilat Üye & Görevli Kaydı</h2>
-    <p>Bilgilerinizi girerek mühürlü dijital kartınızı oluşturun ve sandık/saha görevinizi seçin.</p>
-    <div class="row2">
-      <input type="text" id="regName" placeholder="Adınız Soyadınız">
-      <input type="tel" id="regPhone" placeholder="Telefon (05XX...)">
-    </div>
-    <div class="row2">
-      <input type="text" id="regCity" value="İstanbul" placeholder="İl">
-      <input type="text" id="regDistrict" value="Beylikdüzü" placeholder="İlçe">
-    </div>
-    <select id="regRole">
-      <option value="Sandık Kurulu Üyesi / Müşahit">🗳️ Sandık Kurulu Üyesi / Müşahit</option>
-      <option value="Mahalle Saha Koordinatörü">🚩 Mahalle Saha Koordinatörü</option>
-      <option value="Gençlik Kolları Gönüllüsü">⚡ Gençlik Kolları Gönüllüsü</option>
-      <option value="Hukuk & Seçim Güvenliği Ekibi">⚖️ Hukuk & Seçim Güvenliği Ekibi</option>
+    <h2>⚡ Çok Kolay Üye Ön Kaydı (3 Adım)</h2>
+    <p>Sadece 3 bilgiyi doldurun; kaydınız alınır ve resmi parti üyeliği için doğrudan Zafer Partisi sistemine yönlendirilirsiniz.</p>
+    <input type="text" id="inName" placeholder="1. Adınız ve Soyadınız">
+    <input type="tel" id="inPhone" placeholder="2. Telefon Numaranız (05XX...)">
+    <select id="inRole">
+      <option value="İstanbul / Beylikdüzü • Sandık Görevlisi">3. Görev: Sandık Görevlisi / Müşahit</option>
+      <option value="İstanbul / Beylikdüzü • Saha Gönüllüsü">3. Görev: Mahalle Saha Gönüllüsü</option>
+      <option value="İstanbul / Beylikdüzü • Gençlik Kolları">3. Görev: Gençlik Kolları Üyesi</option>
+      <option value="İstanbul / Beylikdüzü • Destekçi Üye">3. Görev: Teşkilat Destekçi Üyesi</option>
     </select>
-    <input type="text" id="regRef" placeholder="Varsa Davet Eden Üye Kodu (Örn: ZFR-104)">
-    <button class="btn" onclick="saveMember()">✅ Kaydı Tamamla & Kartımı Mühürle</button>
+    <label style="display:flex;align-items:flex-start;gap:8px;font-size:11px;color:var(--muted);margin-bottom:10px;cursor:pointer;">
+      <input type="checkbox" id="kvkkCheck" checked style="width:auto;margin-top:2px;">
+      <span>6698 sayılı KVKK kapsamında iletişim bilgilerimin teşkilat gönüllü koordinasyonu amacıyla kaydedilmesini onaylıyorum.</span>
+    </label>
+    <button class="btn btn-green" onclick="registerUser()">✅ ÖN KAYDI TAMAMLA</button>
+    <button class="btn btn-blue" onclick="exportExcel()">📊 ÜYE LİSTESİNİ EXCEL İNDİR (.CSV)</button>
+    <div id="regMsg" style="font-size:12px;color:#4ade80;margin-top:8px;font-weight:700;"></div>
   </div>
 </div>
 
-<!-- 2. SEKME: SPOR & GÖNÜLLÜ EĞİTİM AKADEMİSİ -->
+<!-- 2. TEŞKİLAT SOHBET ODASI -->
+<div id="tab-chat" class="section">
+  <div class="card">
+    <h2>💬 Teşkilat Sohbet & Koordinasyon Odası</h2>
+    <div class="chat-box" id="chatBox">
+      <div class="chat-msg"><b>Karargâh Yönetimi</b>Hoş geldiniz! Saha, sandık, etkinlik ve dayanışma mesajlarınızı buradan paylaşabilirsiniz.</div>
+    </div>
+    <div style="display:flex;gap:6px;">
+      <input type="text" id="chatInput" placeholder="Mesajınızı yazın..." style="margin-bottom:0;" onkeypress="if(event.key==='Enter') sendChat()">
+      <button class="btn btn-gold btn-sm" onclick="sendChat()">Gönder</button>
+    </div>
+  </div>
+</div>
+<!-- 3. SPOR & EĞİTİM -->
 <div id="tab-spor" class="section">
   <div class="card">
-    <h2>⚽ Branş Sporları & Gönüllü Ders Kaydı</h2>
-    <p>Teşkilat içi spor takımlarına katılın veya uzman olduğunuz branşta gençlere gönüllü eğitim verin.</p>
-    <select id="sportCategory">
-      <option value="Futbol">⚽ Futbol (Halı Saha Takımı & Antrenman)</option>
-      <option value="Voleybol">🏐 Voleybol (Kadın / Erkek Karma Takım)</option>
-      <option value="Tenis">🎾 Tenis (Temel Kort Eğitimi)</option>
-      <option value="Yüzme">🏊 Yüzme (Temel Teknik & Kondisyon)</option>
-      <option value="Fitness">🏋️ Fitness & Savunma Sporları</option>
-      <option value="Eğitim">🎓 Akademik & Kişisel Gelişim (Dil, Yazılım, Hitabet, YKS)</option>
-    </select>
+    <h2>⚽ Spor & Gönüllü Branş Eğitimi</h2>
     <div class="row2">
-      <select id="sportRole">
-        <option value="Öğrenci / Katılımcı">🙋‍♂️ Katılımcı / Sporcu Olmak İstiyorum</option>
-        <option value="Gönüllü Eğitmen / Antrenör">🏅 Gönüllü Eğitmen / Antrenörüm</option>
+      <select id="spCat">
+        <option value="⚽ Futbol">⚽ Futbol</option>
+        <option value="🏐 Voleybol">🏐 Voleybol</option>
+        <option value="🎾 Tenis">🎾 Tenis</option>
+        <option value="🏊 Yüzme">🏊 Yüzme</option>
+        <option value="🏋️ Fitness">🏋️ Fitness</option>
+        <option value="🎓 Gönüllü Ders">🎓 Dil / Yazılım / YKS</option>
       </select>
-      <input type="text" id="sportDay" placeholder="Uygun Gün (Örn: Cmt 14:00)">
+      <select id="spRole">
+        <option value="Katılımcı">🙋‍♂️ Katılımcıyım</option>
+        <option value="Gönüllü Eğitmen">🏅 Gönüllü Eğitmenim</option>
+      </select>
     </div>
-    <input type="text" id="sportNote" placeholder="Branş detayınız veya seviyeniz (Örn: Lisanslı antrenörüm / Başlangıç)">
-    <button class="btn btn-gold" onclick="addSportEntry()">➕ Spor / Eğitim Listesine Ekle</button>
+    <input type="text" id="spNote" placeholder="Gün, saat ve branş detayı...">
+    <button class="btn btn-gold" onclick="addList('sporList', 'spCat', 'spRole', 'spNote')">➕ Listeye Ekle</button>
   </div>
-
-  <div class="card">
-    <h2>📋 Aktif Branş Dersleri & Turnuva Grupları</h2>
-    <div id="sportList">
-      <div class="list-item">
-        <b>⚽ Beylikdüzü Gençlik Halı Saha & Kondisyon</b>
-        <div class="meta"><span>Eğitmen: Burak K. (Gönüllü Antrenör)</span><span>Cmt 18:00</span></div>
-      </div>
-      <div class="list-item gold-border">
-        <b>🏐 Hafta Sonu Voleybol & Kort Tenisi Buluşması</b>
-        <div class="meta"><span>Eğitmen: Selin T. (Beden Eğitimi Öğrt.)</span><span>Paz 13:00</span></div>
-      </div>
-      <div class="list-item green-border">
-        <b>🎓 Diksiyon, Hitabet ve Seçim Hukuku Atölyesi</b>
-        <div class="meta"><span>Eğitmen: Av. Mert Y.</span><span>Çar 20:00</span></div>
-      </div>
-    </div>
+  <div class="card" id="sporList">
+    <div class="list-item"><b>⚽ Futbol • Gönüllü Antrenman</b><div class="meta"><span>Beylikdüzü Gençlik</span><span>Cmt 18:00</span></div></div>
   </div>
 </div>
-<!-- 3. SEKME: İŞ, İŞÇİ & ESNAF DAYANIŞMA AĞI -->
+
+<!-- 4. İŞ & DAYANIŞMA -->
 <div id="tab-is" class="section">
   <div class="card">
-    <h2>🤝 İş İlanı Ver veya İş/Staj Talebi Oluştur</h2>
-    <p>Teşkilat içi istihdam dayanışması: İşverenler eleman ilanı açabilir, üyelerimiz doğrudan iş veya staj talebi bırakabilir.</p>
+    <h2>💼 İş, İşçi & Esnaf Dayanışma Panosu</h2>
     <div class="row2">
-      <select id="jobType">
-        <option value="Eleman Aranıyor (İşveren)">🏢 Eleman Arıyorum (İşveren)</option>
-        <option value="İş / Staj Arıyorum">👷‍♂️ İş / Staj Arıyorum</option>
-        <option value="Esnaf / B2B Tanıtım">🛠️ Esnaf / İşletme Tanıtımı</option>
+      <select id="jobCat">
+        <option value="🏢 Eleman Aranıyor">🏢 Eleman Arıyorum</option>
+        <option value="👷‍♂️ İş Arıyorum">👷‍♂️ İş / Staj Arıyorum</option>
+        <option value="🛠️ Esnaf İndirimi">🛠️ Esnaf / İşletme</option>
       </select>
-      <input type="text" id="jobSector" placeholder="Meslek / Sektör (Örn: Muhasebe, Usta)">
+      <input type="text" id="jobSec" placeholder="Meslek / Sektör">
     </div>
-    <input type="text" id="jobDesc" placeholder="Pozisyon detayı, ilçe ve iletişim bilgisi...">
-    <button class="btn" onclick="addJobEntry()">📢 Dayanışma Panosuna Yayınla</button>
+    <input type="text" id="jobNote" placeholder="Açıklama, ilçe ve iletişim...">
+    <button class="btn" onclick="addList('jobList', 'jobCat', 'jobSec', 'jobNote')">📢 İlan Yayınla</button>
   </div>
-
-  <div class="card">
-    <h2>💼 Güncel İş, Staj ve Meslek Tanışma İlanları</h2>
-    <div id="jobList">
-      <div class="list-item green-border">
-        <b>🏢 Eleman Aranıyor: CNC Operatörü & Tekniker (Beylikdüzü OSB)</b>
-        <p style="margin:4px 0;">Teşkilat üyelerimize önceliklidir. Yol + Yemek + SGK. İletişim: Hakan B.</p>
-        <div class="meta"><span>Sanayi & Üretim Komitesi</span><button class="btn btn-outline btn-sm" onclick="applyItem(this)">✋ Başvur / Tanış</button></div>
-      </div>
-      <div class="list-item gold-border">
-        <b>👷‍♂️ İş Arıyorum: Ön Muhasebe & Ofis Yönetimi (3 Yıl Tecrübeli)</b>
-        <p style="margin:4px 0;">Avcılar, Beylikdüzü, Esenyurt bölgesinde tam zamanlı iş arıyorum. İletişim: Zeynep A.</p>
-        <div class="meta"><span>Kariyer & İstihdam Ağı</span><button class="btn btn-outline btn-sm" onclick="applyItem(this)">📞 İletişime Geç</button></div>
-      </div>
-      <div class="list-item">
-        <b>🛠️ Esnaf Rehberi: Oto Bakım & Elektrik Servisi (%20 Teşkilat İndirimi)</b>
-        <p style="margin:4px 0;">Dijital kartını gösteren tüm üyelerimize periyodik bakımda özel indirim.</p>
-        <div class="meta"><span>Beylikdüzü Sanayi Sitesi</span><button class="btn btn-outline btn-sm" onclick="applyItem(this)">📍 Konum / Kaydet</button></div>
-      </div>
-    </div>
+  <div class="card" id="jobList">
+    <div class="list-item"><b>🏢 Eleman Aranıyor • Tekniker</b><div class="meta"><span>Beylikdüzü OSB</span><span>SGK + Yol + Yemek</span></div></div>
   </div>
 </div>
 
-<!-- 4. SEKME: SOSYAL ETKİNLİKLER, EĞLENCE & TANIŞMA -->
+<!-- 5. ETKİNLİK & EĞLENCE -->
 <div id="tab-etkinlik" class="section">
   <div class="card">
-    <h2>🎉 Sosyal Aktivite, Eğlence & Tanışma Buluşmaları</h2>
-    <p>Teşkilat bağlarını güçlendiren sosyal organizasyonlara tek tuşla katılın veya yeni bir etkinlik önerin.</p>
-    <div id="eventList">
-      <div class="list-item gold-border">
-        <b>🏕️ Pazar Sabahı Aile Tanışma Kahvaltısı & Doğa Yürüyüşü</b>
-        <p style="margin:4px 0;">Yaşam Vadisi Buluşma Noktası • Tüm üyelerimiz ve aileleri davetlidir.</p>
-        <div class="meta"><span>📅 Bu Pazar • 10:00</span><button class="btn btn-gold btn-sm" onclick="joinEvent(this)">🎟️ Katılacağım (42)</button></div>
-      </div>
-      <div class="list-item">
-        <b>♟️ Gençlik Kolları Satranç & E-Spor (FIFA) Turnuvası</b>
-        <p style="margin:4px 0;">İlçe Başkanlığı Sosyal Salonu • Şampiyonlara sürpriz ödüller!</p>
-        <div class="meta"><span>📅 Cuma • 19:30</span><button class="btn btn-gold btn-sm" onclick="joinEvent(this)">🎟️ Katılacağım (28)</button></div>
-      </div>
-      <div class="list-item green-border">
-        <b>🎬 Açık Hava Türk Tarihi Belgesel & Sinema Gecesi</b>
-        <p style="margin:4px 0;">Çay ve ikramlar sponsor işletmelerimiz tarafından karşılanmaktadır.</p>
-        <div class="meta"><span>📅 Cumartesi • 20:30</span><button class="btn btn-gold btn-sm" onclick="joinEvent(this)">🎟️ Katılacağım (65)</button></div>
-      </div>
-    </div>
-  </div>
-
-  <div class="card">
-    <h2>💡 Yeni Etkinlik veya Buluşma Öner</h2>
+    <h2>🎉 Sosyal Etkinlik & Tanışma Öner</h2>
     <div class="row2">
       <select id="evCat">
-        <option value="Tanışma & Kahvaltı">☕ Tanışma & Kahvaltı</option>
-        <option value="Doğa & Kamp">🏕️ Doğa Yürüyüşü & Kamp</option>
-        <option value="Konser & Kültür">🎭 Kültür, Tiyatro & Konser</option>
-        <option value="Oyun & E-Spor">🎮 Satranç & E-Spor Turnuvası</option>
+        <option value="☕ Tanışma Kahvaltısı">☕ Tanışma Kahvaltısı</option>
+        <option value="🏕️ Doğa Yürüyüşü">🏕️ Doğa Yürüyüşü</option>
+        <option value="🎮 Satranç & E-Spor">🎮 Satranç & E-Spor</option>
+        <option value="🎭 Kültür & Sinema">🎭 Kültür & Sinema</option>
       </select>
-      <input type="text" id="evDate" placeholder="Önerilen Gün / Saat">
+      <input type="text" id="evDate" placeholder="Gün / Saat">
     </div>
-    <input type="text" id="evTitle" placeholder="Etkinlik fikriniz ve yeri...">
-    <button class="btn btn-outline" onclick="addEventEntry()">✨ Etkinlik Önerisini Listeye Ekle</button>
+    <input type="text" id="evNote" placeholder="Etkinlik yeri ve detayı...">
+    <button class="btn btn-gold" onclick="addList('eventList', 'evCat', 'evDate', 'evNote')">✨ Etkinlik Ekle</button>
+  </div>
+  <div class="card" id="eventList">
+    <div class="list-item"><b>☕ Pazar Tanışma Kahvaltısı</b><div class="meta"><span>Yaşam Vadisi</span><span>Pazar 10:00</span></div></div>
   </div>
 </div>
-<!-- 5. SEKME: SPONSORLAR & DİJİTAL REKLAM PANOLARI -->
+
+<!-- 6. RESMİ ÜYELİK YÖNLENDİRME & SPONSOR PANOSU -->
 <div id="tab-sponsor" class="section">
-  <div class="card">
-    <h2>📢 Destekçi Sponsorlar & Dijital Reklam Panosu</h2>
-    <p>Spor turnuvalarımıza, gençlik eğitimlerimize ve sosyal etkinliklerimize destek veren yerel işletmelerimiz.</p>
-    <div id="sponsorList">
-      <div class="list-item gold-border">
-        <b>🏆 ANA SPONSOR: Yıldız Yapı & Mühendislik (Beylikdüzü)</b>
-        <p style="margin:4px 0;">Gençlik Spor Turnuvaları Forma & Saha Sponsoru • Teşkilat üyelerine proje danışmanlığı ücretsiz.</p>
-        <span class="badge">ALTIN SPONSOR</span>
-      </div>
-      <div class="list-item">
-        <b>☕ İKRAM SPONSORU: Göktürk Kahve & Unlu Mamuller</b>
-        <p style="margin:4px 0;">Hafta sonu tanışma kahvaltıları ve sinema gecesi ikram destekçisi.</p>
-        <span class="badge">ETKİNLİK DESTEKÇİSİ</span>
-      </div>
-    </div>
+  <div class="card" style="border:1.5px solid var(--gold);">
+    <h2>🇹🇷 Resmi Parti Üyelik Yönlendirmesi (Yasal)</h2>
+    <p>2820 sayılı Siyasi Partiler Kanunu gereği resmi parti üyeliği yalnızca Zafer Partisi resmi online sistemi veya e-Devlet üzerinden tamamlanır:</p>
+    <button class="btn" onclick="goResmi('zafer')">🏛️ Zafer Partisi Resmi Online Üyelik</button>
+    <button class="btn btn-blue" onclick="goResmi('edevlet')">🔐 e-Devlet Siyasi Parti Üyelik Sorgula</button>
   </div>
 
   <div class="card">
-    <h2>🤝 Sponsor Ol / Reklam Panosunda Yer Al</h2>
-    <p>İşletmenizin reklamını üst kayan panoda ve etkinlik afişlerinde yayınlamak için destek türünüzü seçin.</p>
-    <input type="text" id="spCompany" placeholder="Firma / İşletme Adınız">
-    <select id="spType">
-      <option value="Spor Turnuvası & Forma Sponsoru">⚽ Spor Turnuvası & Forma Sponsoru</option>
-      <option value="Etkinlik İkram & Ulaşım Sponsoru">🚌 Etkinlik İkram & Ulaşım Sponsoru</option>
-      <option value="Gençlik Eğitim & Burs Destekçisi">🎓 Gençlik Eğitim & Burs Destekçisi</option>
-      <option value="Dijital Reklam Panosu İlanı">📺 Dijital Reklam Panosu İlanı</option>
+    <h2>📢 Sponsor & Reklam Panosu Ekle</h2>
+    <input type="text" id="spFirm" placeholder="İşletme / Firma Adı">
+    <select id="spKind">
+      <option value="🏆 Spor Sponsoru">🏆 Spor & Forma Sponsoru</option>
+      <option value="☕ Etkinlik Sponsoru">☕ İkram & Ulaşım Sponsoru</option>
+      <option value="📺 Pano İlanı">📺 Dijital Pano İlanı</option>
     </select>
-    <input type="text" id="spMsg" placeholder="Panoda görünecek kısa tanıtım sloganınız & telefon...">
-    <button class="btn btn-gold" onclick="addSponsor()">🚀 Panoya Ekle & Sponsorluk Talebi Oluştur</button>
+    <input type="text" id="spDesc" placeholder="Kayan panoda görünecek tanıtım mesajı...">
+    <button class="btn btn-gold" onclick="addSponsorItem()">🚀 Panoda Yayınla</button>
   </div>
+  <div class="card" id="sponsorList"></div>
 </div>
 
-<!-- 6. SEKME: ÜYE DAVET LİGİ & SEFERBERLİK -->
-<div id="tab-lig" class="section">
-  <div class="card">
-    <h2>🚀 Kişisel Davet Kodun & Seferberlik Puanı</h2>
-    <p>Aşağıdaki davet kodunu arkadaşlarına gönder; her yeni üye kaydında rütben yükselsin ve liderlik tablosunda öne geç.</p>
-    <div style="background:var(--card2); padding:12px; border-radius:10px; display:flex; justify-content:space-between; align-items:center; border:1px dashed var(--gold); margin-bottom:10px;">
-      <div>
-        <span style="font-size:11px; color:var(--muted); display:block;">SENİN DAVET KODUN</span>
-        <b style="font-size:18px; color:var(--gold);" id="myRefCode">ZFR-1042</b>
-      </div>
-      <button class="btn btn-gold btn-sm" onclick="copyRefLink()">📋 Kodu Kopyala</button>
-    </div>
-  </div>
-
-  <div class="card">
-    <h2>🏅 Teşkilat Gönüllü Liderlik Tablosu</h2>
-    <div class="list-item gold-border">
-      <b>🥇 1. Alperen K. (Beylikdüzü) — İlçe Yıldızı</b>
-      <div class="meta"><span>34 Yeni Üye • 8 Etkinlik</span><b>1.850 Puan</b></div>
-    </div>
-    <div class="list-item">
-      <b>🥈 2. Gökçe D. (Kadıköy) — Saha Komutanı</b>
-      <div class="meta"><span>21 Yeni Üye • 5 Gönüllü Ders</span><b>1.240 Puan</b></div>
-    </div>
-    <div class="list-item green-border">
-      <b>🥉 3. <span id="leaderYouName">Sen (Gönüllü)</span></b>
-      <div class="meta"><span id="leaderYouDesc">Aktif Görevli</span><b id="leaderYouPts">0 Puan</b></div>
-    </div>
-  </div>
-</div>
-
-<!-- ALT SABİT NAVİGASYON BARI -->
+<!-- ALT SABİT MENÜ -->
 <div class="bottom-bar">
-  <div class="b-item active" onclick="openTabById('tab-uye', 0)"><span>🪪</span>Kartım</div>
-  <div class="b-item" onclick="openTabById('tab-spor', 1)"><span>⚽</span>Spor/Eğt</div>
-  <div class="b-item" onclick="openTabById('tab-is', 2)"><span>💼</span>İş Ağı</div>
-  <div class="b-item" onclick="openTabById('tab-etkinlik', 3)"><span>🎉</span>Etkinlik</div>
-  <div class="b-item" onclick="openTabById('tab-sponsor', 4)"><span>📢</span>Sponsor</div>
+  <div class="b-item active" onclick="openTab('tab-uye', 0)"><span>🪪</span>Üye/Kart</div>
+  <div class="b-item" onclick="openTab('tab-chat', 1)"><span>💬</span>Sohbet</div>
+  <div class="b-item" onclick="openTab('tab-spor', 2)"><span>⚽</span>Spor/Eğt</div>
+  <div class="b-item" onclick="openTab('tab-is', 3)"><span>💼</span>İş Ağı</div>
+  <div class="b-item" onclick="openTab('tab-etkinlik', 4)"><span>🎉</span>Etkinlik</div>
+  <div class="b-item" onclick="openTab('tab-sponsor', 5)"><span>🇹🇷</span>Resmi/Sp</div>
 </div>
 
 <script>
-  // Telegram WebApp Başlatma
-  if (window.Telegram && window.Telegram.WebApp) {
-    window.Telegram.WebApp.ready();
-    window.Telegram.WebApp.expand();
-  }
-
-  // Durum Yönetimi (LocalStorage Destekli)
-  let state = JSON.parse(localStorage.getItem('zp_karargah_v2')) || {
-    name: '',
-    city: 'İstanbul',
-    district: 'Beylikdüzü',
-    role: 'Sandık Kurulu Üyesi / Müşahit',
-    serial: 'ZFR-' + Math.floor(1000 + Math.random() * 9000),
-    points: 0,
-    likes: 48
+  let pts = 0, likes = 48;
+  let user = JSON.parse(localStorage.getItem('zgy_clean_user')) || {
+    name: 'GÖNÜLLÜ ÜYE',
+    role: 'İstanbul / Beylikdüzü • Sandık Görevlisi',
+    serial: 'ZFR-' + Math.floor(1000 + Math.random() * 9000)
   };
 
-  function saveState() {
-    localStorage.setItem('zp_karargah_v2', JSON.stringify(state));
-    renderProfile();
+  function syncUI() {
+    document.getElementById('cardSerial').innerText = '#' + user.serial;
+    document.getElementById('cardName').innerText = user.name.toUpperCase();
+    document.getElementById('cardLoc').innerText = user.role;
+    document.getElementById('likeCount').innerText = likes;
+    document.getElementById('rankText').innerText = 'Rütbe: Gönüllü Nefer • ' + pts + ' Puan';
   }
+  syncUI();
 
-  function addPoints(pts) {
-    state.points += pts;
-    saveState();
-  }
-
-  function getRank(pts) {
-    if (pts >= 500) return 'İlçe Yıldızı';
-    if (pts >= 200) return 'Saha Komutanı';
-    if (pts >= 50) return 'Öncü Gönüllü';
-    return 'Gönüllü Nefer';
-  }
-
-  function renderProfile() {
-    document.getElementById('cardSerial').innerText = '#' + state.serial;
-    document.getElementById('myRefCode').innerText = state.serial;
-    document.getElementById('cardLikes').innerText = state.likes;
-    document.getElementById('userRankBadge').innerText = `Rütbe: ${getRank(state.points)} • ${state.points} Puan`;
-    document.getElementById('leaderYouPts').innerText = `${state.points} Puan`;
-
-    if (state.name) {
-      document.getElementById('cardName').innerText = state.name.toUpperCase();
-      document.getElementById('cardLocation').innerText = `${state.city} / ${state.district} • ${state.role}`;
-      document.getElementById('leaderYouName').innerText = `${state.name} (${state.district})`;
-      document.getElementById('leaderYouDesc').innerText = getRank(state.points);
-    }
-  }
-
-  // Sekme Geçişleri
-  function openTab(tabId, btnEl) {
+  function openTab(id, idx) {
     document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-    document.getElementById(tabId).classList.add('active');
-    if (btnEl) btnEl.classList.add('active');
+    document.getElementById(id).classList.add('active');
+    document.querySelectorAll('.tab-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
+    document.querySelectorAll('.b-item').forEach((b, i) => b.classList.toggle('active', i === idx));
   }
 
-  function openTabById(tabId, index) {
-    const tabs = document.querySelectorAll('.tab-btn');
-    openTab(tabId, tabs[index]);
-    document.querySelectorAll('.b-item').forEach((b, i) => b.classList.toggle('active', i === index));
+  function goResmi(hedef) {
+    const url = hedef === 'zafer'
+      ? ['https://', 'zaferpartisi.org.tr', '/online-uyelik'].join('')
+      : ['https://', 'www.turkiye.gov.tr', '/yargitay-siyasi-parti-uyeligi-sorgula'].join('');
+    window.open(url, '_blank');
   }
 
-  // 1. Üye Kaydı & Kart Mühürleme
-  function saveMember() {
-    const name = document.getElementById('regName').value.trim();
-    const city = document.getElementById('regCity').value.trim() || 'İstanbul';
-    const district = document.getElementById('regDistrict').value.trim() || 'Beylikdüzü';
-    const role = document.getElementById('regRole').value;
-    if (!name) return alert('Lütfen Adınızı ve Soyadınızı giriniz.');
-    state.name = name;
-    state.city = city;
-    state.district = district;
-    state.role = role;
-    addPoints(100);
-    alert(`Tebrikler ${name}! Mühürlü Dijital Kartınız oluşturuldu (+100 Puan).`);
+  function registerUser() {
+    const n = document.getElementById('inName').value.trim();
+    const p = document.getElementById('inPhone').value.trim();
+    const r = document.getElementById('inRole').value;
+    const kvkk = document.getElementById('kvkkCheck').checked;
+
+    if (!kvkk) return alert('Lütfen KVKK onay kutusunu işaretleyiniz.');
+    if (n.length < 3) return alert('Lütfen Adınızı ve Soyadınızı yazınız.');
+    if (p.replace(/\D/g, '').length < 10) return alert('Lütfen geçerli bir telefon numarası giriniz.');
+
+    user.name = n; user.role = r;
+    localStorage.setItem('zgy_clean_user', JSON.stringify(user));
+
+    let list = JSON.parse(localStorage.getItem('zgy_clean_list') || '[]');
+    list.push({ ad: n, tel: p, gorev: r, tarih: new Date().toLocaleString('tr-TR') });
+    localStorage.setItem('zgy_clean_list', JSON.stringify(list));
+
+    pts += 50; syncUI();
+    document.getElementById('regMsg').innerHTML =
+      '✅ Ön kaydınız alındı (' + list.length + '. üye)! Resmi parti üyeliği için:<br>' +
+      '<button class="btn btn-gold btn-sm" style="margin-top:6px;" onclick="goResmi(\'zafer\')">🏛️ Zafer Partisi Resmi Üyeliğe Git</button>';
+    document.getElementById('inName').value = '';
+    document.getElementById('inPhone').value = '';
   }
 
-  function likeCard() {
-    state.likes++;
-    addPoints(5);
+  function exportExcel() {
+    let list = JSON.parse(localStorage.getItem('zgy_clean_list') || '[]');
+    if (!list.length) list = [{ ad: user.name, tel: '05000000000', gorev: user.role, tarih: new Date().toLocaleString('tr-TR') }];
+    let csv = "\uFEFFAd Soyad;Telefon;Gorev;Tarih\n";
+    list.forEach(u => csv += `"${u.ad}";"${u.tel}";"${u.gorev}";"${u.tarih}"\n`);
+
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'Teskilat_Uyeler.csv';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    if (navigator.clipboard) navigator.clipboard.writeText(csv).catch(() => {});
+    document.getElementById('regMsg').innerText = '📊 Excel (.CSV) dosyası hazırlandı ve panoya kopyalandı! (Telegram içindeyseniz sağ üst ⋮ menüden "Tarayıcıda Aç" diyerek dosyayı doğrudan indirebilirsiniz.)';
   }
 
-  // Mühürlü Dijital Kartı Gerçek PNG Olarak İndirme (Canvas Çizimi)
+  function likeCard() { likes++; pts += 5; syncUI(); }
+
   function downloadCard() {
-    const canvas = document.createElement('canvas');
-    canvas.width = 900; canvas.height = 520;
-    const ctx = canvas.getContext('2d');
-
-    const grad = ctx.createLinearGradient(0, 0, 900, 520);
-    grad.addColorStop(0, '#1e080c'); grad.addColorStop(1, '#090e1a');
-    ctx.fillStyle = grad; ctx.fillRect(0, 0, 900, 520);
-
-    ctx.strokeStyle = '#f5b942'; ctx.lineWidth = 8;
-    ctx.strokeRect(18, 18, 864, 484);
-
+    const c = document.createElement('canvas'); c.width = 900; c.height = 500;
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = '#19090d'; ctx.fillRect(0, 0, 900, 500);
+    ctx.strokeStyle = '#f5b942'; ctx.lineWidth = 8; ctx.strokeRect(18, 18, 864, 464);
     ctx.fillStyle = '#f5b942'; ctx.font = 'bold 24px sans-serif';
-    ctx.fillText('RESMİ DİJİTAL TEŞKİLAT BERATI', 50, 75);
-    ctx.fillText('#' + state.serial, 710, 75);
+    ctx.fillText('RESMİ DİJİTAL TEŞKİLAT BERATI', 48, 72); ctx.fillText('#' + user.serial, 720, 72);
+    ctx.fillStyle = '#fff'; ctx.font = 'bold 42px sans-serif'; ctx.fillText(user.name.toUpperCase(), 48, 175);
+    ctx.fillStyle = '#f5b942'; ctx.font = 'bold 23px sans-serif'; ctx.fillText(user.role, 48, 225);
+    ctx.fillStyle = '#e30a17'; ctx.beginPath(); ctx.arc(765, 365, 65, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.font = 'bold 17px sans-serif'; ctx.fillText('MÜHÜRLÜ', 722, 370);
 
-    ctx.fillStyle = '#ffffff'; ctx.font = 'bold 42px sans-serif';
-    ctx.fillText((state.name || 'GÖNÜLLÜ NEFER').toUpperCase(), 50, 175);
-
-    ctx.fillStyle = '#f5b942'; ctx.font = 'bold 24px sans-serif';
-    ctx.fillText(`${state.city} / ${state.district} • ${state.role}`, 50, 225);
-
-    ctx.fillStyle = '#d1d5db'; ctx.font = 'italic 22px sans-serif';
-    ctx.fillText('"Vatanını en çok seven, görevini en iyi yapandır."', 50, 320);
-
-    ctx.fillStyle = '#e30a17'; ctx.beginPath(); ctx.arc(760, 380, 68, 0, Math.PI * 2); ctx.fill();
-    ctx.strokeStyle = '#f5b942'; ctx.lineWidth = 4; ctx.stroke();
-    ctx.fillStyle = '#fff'; ctx.font = 'bold 18px sans-serif';
-    ctx.fillText('MÜHÜRLÜ', 715, 375); ctx.fillText('ONAYLI', 725, 400);
-
-    const link = document.createElement('a');
-    link.download = `Dijital-Berat-${state.serial}.png`;
-    link.href = canvas.toDataURL('image/png');
-    link.click();
-    addPoints(15);
+    const url = c.toDataURL('image/png');
+    document.getElementById('cardPreviewImg').src = url;
+    document.getElementById('cardPreviewBox').style.display = 'block';
+    const a = document.createElement('a'); a.href = url; a.download = 'Kart-' + user.serial + '.png'; a.click();
   }
 
-  // 2. Spor & Eğitim Ekleme
-  function addSportEntry() {
-    const cat = document.getElementById('sportCategory').value;
-    const role = document.getElementById('sportRole').value;
-    const day = document.getElementById('sportDay').value.trim() || 'Hafta Sonu';
-    const note = document.getElementById('sportNote').value.trim() || 'Katılıma açık';
-    const who = state.name || 'Teşkilat Üyesi';
-
+  function sendChat() {
+    const inp = document.getElementById('chatInput');
+    const txt = inp.value.trim();
+    if (!txt) return;
+    const box = document.getElementById('chatBox');
     const div = document.createElement('div');
-    div.className = 'list-item gold-border';
-    div.innerHTML = `<b>🏅 ${cat} — ${role}</b><p style="margin:4px 0;">${note}</p><div class="meta"><span>${who}</span><span>${day}</span></div>`;
-    document.getElementById('sportList').prepend(div);
-    document.getElementById('sportNote').value = '';
-    addPoints(25);
-    alert('Spor / Eğitim kaydınız listeye eklendi (+25 Puan)!');
+    div.className = 'chat-msg';
+    const saat = new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+    div.innerHTML = '<b>' + user.name + ' (' + saat + ')</b>' + txt.replace(/</g, '&lt;');
+    box.appendChild(div);
+    box.scrollTop = box.scrollHeight;
+    inp.value = '';
+    pts += 5;
+    syncUI();
   }
 
-  // 3. İş & Dayanışma İlanı Ekleme
-  function addJobEntry() {
-    const type = document.getElementById('jobType').value;
-    const sector = document.getElementById('jobSector').value.trim();
-    const desc = document.getElementById('jobDesc').value.trim();
-    if (!sector || !desc) return alert('Lütfen sektör ve ilan açıklamasını giriniz.');
-
-    const div = document.createElement('div');
-    div.className = 'list-item green-border';
-    div.innerHTML = `<b>${type}: ${sector}</b><p style="margin:4px 0;">${desc}</p><div class="meta"><span>${state.district} Dayanışma Ağı</span><button class="btn btn-outline btn-sm" onclick="applyItem(this)">✋ İletişime Geç</button></div>`;
-    document.getElementById('jobList').prepend(div);
-    document.getElementById('jobSector').value = '';
-    document.getElementById('jobDesc').value = '';
-    addPoints(30);
-    alert('İlanınız İş & Dayanışma Panosunda yayınlandı (+30 Puan)!');
-  }
-
-  function applyItem(btn) {
-    btn.innerText = '✅ Talep İletildi';
-    btn.disabled = true;
-    addPoints(10);
-  }
-
-  // 4. Sosyal Etkinlik Katılım & Öneri
-  function joinEvent(btn) {
-    btn.innerText = '✅ Kaydınız Alındı';
-    btn.style.background = '#16a34a';
-    btn.style.color = '#fff';
-    btn.disabled = true;
-    addPoints(20);
-  }
-
-  function addEventEntry() {
-    const cat = document.getElementById('evCat').value;
-    const date = document.getElementById('evDate').value.trim() || 'Yakında';
-    const title = document.getElementById('evTitle').value.trim();
-    if (!title) return alert('Lütfen etkinlik fikrinizi yazınız.');
-
+  function addList(boxId, id1, id2, id3) {
+    const v1 = document.getElementById(id1).value;
+    const v2 = document.getElementById(id2).value;
+    const v3 = document.getElementById(id3).value.trim();
+    if (!v3) return alert('Lütfen detay giriniz.');
     const div = document.createElement('div');
     div.className = 'list-item';
-    div.innerHTML = `<b>${cat}: ${title}</b><p style="margin:4px 0;">Öneren: ${state.name || 'Gönüllü Üye'} (${state.district})</p><div class="meta"><span>📅 ${date}</span><button class="btn btn-gold btn-sm" onclick="joinEvent(this)">🎟️ Katılacağım (1)</button></div>`;
-    document.getElementById('eventList').prepend(div);
-    document.getElementById('evTitle').value = '';
-    addPoints(25);
-    alert('Etkinlik öneriniz takvime eklendi (+25 Puan)!');
+    div.innerHTML = '<b>' + v1 + ' • ' + v2 + '</b><div style="margin:4px 0;">' + v3 + '</div><div class="meta"><span>' + user.name + '</span><span>Yeni Eklendi</span></div>';
+    document.getElementById(boxId).prepend(div);
+    document.getElementById(id3).value = '';
+    pts += 15;
+    syncUI();
   }
 
-  // 5. Sponsor & Üst Kayan Pano Güncelleme
-  function addSponsor() {
-    const comp = document.getElementById('spCompany').value.trim();
-    const type = document.getElementById('spType').value;
-    const msg = document.getElementById('spMsg').value.trim();
-    if (!comp || !msg) return alert('Lütfen firma adı ve tanıtım mesajını giriniz.');
-
+  function addSponsorItem() {
+    const f = document.getElementById('spFirm').value.trim();
+    const k = document.getElementById('spKind').value;
+    const d = document.getElementById('spDesc').value.trim();
+    if (!f || !d) return alert('Firma adı ve mesaj giriniz.');
     const div = document.createElement('div');
-    div.className = 'list-item gold-border';
-    div.innerHTML = `<b>⭐ ${comp} (${type})</b><p style="margin:4px 0;">${msg}</p><span class="badge">YENİ DESTEKÇİ</span>`;
+    div.className = 'list-item';
+    div.innerHTML = '<b>' + k + ': ' + f + '</b><div style="margin:4px 0;">' + d + '</div>';
     document.getElementById('sponsorList').prepend(div);
-
-    const marquee = document.getElementById('billboardText');
-    marquee.innerText = `📢 YENİ SPONSOR: ${comp} — ${msg} • ` + marquee.innerText;
-
-    document.getElementById('spCompany').value = '';
-    document.getElementById('spMsg').value = '';
-    addPoints(50);
-    alert('İşletmeniz Sponsor Vitrini ve Üst Reklam Panosuna eklendi (+50 Puan)!');
+    document.getElementById('billboardText').innerText = '📢 SPONSOR: ' + f + ' — ' + d + ' • ' + document.getElementById('billboardText').innerText;
+    document.getElementById('spFirm').value = '';
+    document.getElementById('spDesc').value = '';
+    pts += 30;
+    syncUI();
   }
 
-  // 6. Davet Kodu Kopyalama
-  function copyRefLink() {
-    navigator.clipboard.writeText(`Dijital Teşkilat Karargâhına Katıl! Davet Kodum: ${state.serial}`);
-    alert(`Davet kodunuz (${state.serial}) kopyalandı! Arkadaşlarınıza gönderebilirsiniz.`);
-    addPoints(10);
-  }
-
-  // Kasmayan Arka Plan Marş / Melodi Sentezleyici
-  let audioCtx = null;
-  let marsInterval = null;
-  let isPlaying = false;
-
+  let actx = null, mTimer = null, mPlay = false;
   function toggleMars() {
-    const btn = document.getElementById('marsBtn');
-    if (isPlaying) {
-      clearInterval(marsInterval);
-      isPlaying = false;
-      btn.classList.remove('playing');
-      btn.innerText = '🔇 Marş Çal';
+    const b = document.getElementById('marsBtn');
+    if (mPlay) {
+      clearInterval(mTimer);
+      mPlay = false;
+      b.classList.remove('playing');
+      b.innerText = '🔇 Marş Çal';
       return;
     }
-
-    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
     const notes = [261.63, 329.63, 392.00, 523.25, 392.00, 329.63, 293.66, 349.23, 440.00, 392.00];
-    let step = 0;
-
-    isPlaying = true;
-    btn.classList.add('playing');
-    btn.innerText = '🔊 Marş Açık';
-
-    marsInterval = setInterval(() => {
-      if (!isPlaying) return;
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(notes[step % notes.length], audioCtx.currentTime);
-      gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.35);
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start();
-      osc.stop(audioCtx.currentTime + 0.36);
-      step++;
+    let i = 0;
+    mPlay = true;
+    b.classList.add('playing');
+    b.innerText = '🔊 Marş Açık';
+    mTimer = setInterval(() => {
+      if (!mPlay) return;
+      const o = actx.createOscillator(), g = actx.createGain();
+      o.type = 'triangle';
+      o.frequency.setValueAtTime(notes[i % notes.length], actx.currentTime);
+      g.gain.setValueAtTime(0.08, actx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, actx.currentTime + 0.35);
+      o.connect(g);
+      g.connect(actx.destination);
+      o.start();
+      o.stop(actx.currentTime + 0.36);
+      i++;
     }, 380);
   }
-
-  renderProfile();
-<!-- ==================== KOLAY ÜYE KAYIT & GARANTİLİ EXCEL İNDİRME MODÜLÜ ==================== -->
-<style>
-  .easy-reg-box {
-    background: linear-gradient(180deg, #131a2b 0%, #0d121f 100%);
-    border: 1.5px solid #f5b942; border-radius: 14px; padding: 14px; margin: 10px 0;
-  }
-  .easy-reg-box h3 { color: #f5b942; font-size: 15px; margin-bottom: 4px; }
-  .easy-reg-box p { color: #9aa5b8; font-size: 12px; margin-bottom: 10px; }
-  .easy-inp {
-    width: 100%; background: #1a233a; border: 1px solid rgba(255,255,255,0.12);
-    color: #fff; padding: 11px 12px; border-radius: 10px; font-size: 14px;
-    margin-bottom: 8px; box-sizing: border-box;
-  }
-  .easy-inp:focus { outline: none; border-color: #f5b942; }
-  .easy-btn-ok {
-    width: 100%; background: #16a34a; color: #fff; border: none;
-    padding: 12px; border-radius: 10px; font-size: 14px; font-weight: 800; cursor: pointer;
-  }
-  .easy-btn-excel {
-    width: 100%; background: #1d4ed8; color: #fff; border: 1px solid #60a5fa;
-    padding: 11px; border-radius: 10px; font-size: 13px; font-weight: 800;
-    cursor: pointer; margin-top: 8px;
-  }
-</style>
-
-<script>
-  (function() {
-    // 1. Üye Kayıt Formunu Sadeleştirilmiş ve Anlaşılır Hâle Getir
-    const targetSec = document.getElementById('tab-uye') || document.querySelector('.section.active') || document.body;
-    const oldFormCard = targetSec.querySelector('.card');
-
-    const easyBox = document.createElement('div');
-    easyBox.className = 'easy-reg-box';
-    easyBox.innerHTML = `
-      <h3>⚡ Hızlı & Kolay Üye Kaydı (3 Adım)</h3>
-      <p>Sadece aşağıdaki 3 bilgiyi doldurup yeşil butona basın; kaydınız ve mühürlü kartınız anında oluşur.</p>
-      <input class="easy-inp" type="text" id="ezName" placeholder="1. Adınız ve Soyadınız">
-      <input class="easy-inp" type="tel" id="ezPhone" placeholder="2. Telefon Numaranız (05XX XXX XX XX)">
-      <select class="easy-inp" id="ezRole">
-        <option value="İstanbul / Beylikdüzü - Sandık Görevlisi">3. Görev Seçin: Sandık Görevlisi / Müşahit</option>
-        <option value="İstanbul / Beylikdüzü - Saha Gönüllüsü">3. Görev Seçin: Mahalle Saha Gönüllüsü</option>
-        <option value="İstanbul / Beylikdüzü - Gençlik Kolları">3. Görev Seçin: Gençlik Kolları Üyesi</option>
-        <option value="İstanbul / Beylikdüzü - Destekçi Üye">3. Görev Seçin: Teşkilat Destekçi Üyesi</option>
-      </select>
-      <button class="easy-btn-ok" onclick="ezRegister()">✅ KAYDI TAMAMLA (10 Saniye)</button>
-      <button class="easy-btn-excel" onclick="ezExportExcel()">📊 ÜYE LİSTESİNİ EXCEL İNDİR (.CSV)</button>
-      <div id="ezStatus" style="font-size:12px;color:#4ade80;margin-top:8px;font-weight:700;"></div>
-    `;
-
-    if (oldFormCard) {
-      oldFormCard.replaceWith(easyBox);
-    } else {
-      targetSec.prepend(easyBox);
-    }
-  })();
-
-  // Sadeleştirilmiş Kayıt Kontrolü ve Hafıza Kaydı
-  window.ezRegister = function() {
-    const name = document.getElementById('ezName').value.trim();
-    const phone = document.getElementById('ezPhone').value.trim();
-    const roleFull = document.getElementById('ezRole').value;
-
-    if (name.length < 3) {
-      alert('⚠️ Lütfen Adınızı ve Soyadınızı eksiksiz yazınız.');
-      document.getElementById('ezName').focus();
-      return;
-    }
-    if (phone.replace(/\D/g, '').length < 10) {
-      alert('⚠️ Lütfen geçerli bir 10-11 haneli telefon numarası giriniz (Örn: 0532...).');
-      document.getElementById('ezPhone').focus();
-      return;
-    }
-
-    // Yerel üye listesine ekle
-    let uyeler = JSON.parse(localStorage.getItem('zp_uyeler_listesi') || '[]');
-    const yeniKayit = {
-      ad: name,
-      tel: phone,
-      gorev: roleFull,
-      tarih: new Date().toLocaleString('tr-TR')
-    };
-    uyeler.push(yeniKayit);
-    localStorage.setItem('zp_uyeler_listesi', JSON.stringify(uyeler));
-
-    // Varsa dijital kartı güncelle
-    if (document.getElementById('cardName')) document.getElementById('cardName').innerText = name.toUpperCase();
-    if (document.getElementById('cardLocation')) document.getElementById('cardLocation').innerText = roleFull;
-
-    document.getElementById('ezStatus').innerText = `✅ Tebrikler ${name}! Kaydınız alındı (Toplam Kayıt: ${uyeler.length}).`;
-    document.getElementById('ezName').value = '';
-    document.getElementById('ezPhone').value = '';
-  };
-
-  // Telegram WebView Uyumlu Garantili Excel (.CSV) İndirme
-  window.ezExportExcel = function() {
-    let uyeler = JSON.parse(localStorage.getItem('zp_uyeler_listesi') || '[]');
-    if (uyeler.length === 0) {
-      uyeler = [{ ad: 'Örnek Gönüllü', tel: '05000000000', gorev: 'Beylikdüzü - Sandık Görevlisi', tarih: new Date().toLocaleString('tr-TR') }];
-    }
-
-    // Türkçe Excel uyumlu noktalı virgüllü (;) CSV oluştur
-    let csv = "\uFEFFAd Soyad;Telefon;Ilce ve Gorev;Kayit Tarihi\n";
-    uyeler.forEach(u => {
-      csv += `"${u.ad}";"${u.tel}";"${u.gorev}";"${u.tarih}"\n`;
-    });
-
-    // 1. Yöntem: Standart Tarayıcı İndirmesi
-    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = `Teskilat_Uye_Listesi_${new Date().toISOString().slice(0,10)}.csv`;
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-
-    // 2. Yöntem: Telegram İçindeyse Panoya Kopyala ve Bilgilendir
-    if (navigator.clipboard) {
-      navigator.clipboard.writeText(csv).catch(() => {});
-    }
-    const st = document.getElementById('ezStatus');
-    st.innerHTML = `📊 Excel (.CSV) dosyası indirildi! <br><span style="color:#f5b942;font-weight:400;">Not: Telegram içinden açtıysanız ve dosya inmediyse sağ üstteki (⋮) menüden <b>"Tarayıcıda Aç (Open in Browser)"</b> diyerek tek tıkla indirebilirsiniz; ayrıca liste panonuza da kopyalandı.</span>`;
-  };
 </script>
 </body>
 </html>
-
