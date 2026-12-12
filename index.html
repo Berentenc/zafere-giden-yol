@@ -3,81 +3,182 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Zafere Giden Yol | İstanbul Teşkilat Portalı</title>
+  <title>Zafere Giden Yol | Dijital Teşkilat Karargâhı</title>
   <script>
     var s = document.createElement('script');
     s.src = 'https://telegram' + '.org/js/telegram-web-app.js';
     document.head.appendChild(s);
   </script>
   <style>
-    body { font-family: system-ui, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 14px; }
-    .card { background: #1e293b; border: 1px solid #334155; border-radius: 14px; padding: 15px; margin-bottom: 12px; }
-    h1 { font-size: 19px; color: #ef4444; margin: 0 0 4px; }
-    p { font-size: 13px; color: #94a3b8; margin: 0; }
-    .tabs { display: flex; gap: 6px; margin-bottom: 12px; }
-    .tab { flex: 1; padding: 10px 6px; border-radius: 10px; border: 1px solid #475569; background: #0f172a; color: #cbd5e1; font-weight: 600; font-size: 12px; cursor: pointer; text-align: center; }
-    .tab.active { background: #dc2626; border-color: #dc2626; color: #fff; }
-    input, select, textarea { width: 100%; box-sizing: border-box; padding: 11px; margin-bottom: 10px; border-radius: 10px; border: 1px solid #475569; background: #0f172a; color: #fff; font-size: 14px; }
-    button.submit { width: 100%; padding: 13px; border: none; border-radius: 10px; background: #dc2626; color: #fff; font-weight: 700; font-size: 15px; cursor: pointer; }
-    button.submit:disabled { background: #64748b; }
-    .badge { display: inline-block; background: #dc262622; color: #f87171; padding: 4px 10px; border-radius: 99px; font-size: 11px; font-weight: 700; margin-bottom: 6px; }
+    :root { --bg: #0b1120; --card: #151f32; --border: #2a3954; --red: #dc2626; --red-soft: #dc262625; --text: #f8fafc; --muted: #94a3b8; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 12px; padding-bottom: 40px; }
+    .header { background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+    .header h1 { font-size: 17px; color: #ef4444; margin: 0 0 2px; letter-spacing: 0.3px; }
+    .header p { font-size: 12px; color: var(--muted); margin: 0; }
+    .admin-btn { background: #334155; color: #f8fafc; border: 1px solid #475569; padding: 6px 10px; border-radius: 8px; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .admin-btn.active { background: #15803d; border-color: #22c55e; }
+    .nav { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 12px; }
+    .tab { padding: 9px 4px; border-radius: 10px; border: 1px solid var(--border); background: var(--card); color: #cbd5e1; font-weight: 600; font-size: 11.5px; cursor: pointer; text-align: center; }
+    .tab.active { background: var(--red); border-color: var(--red); color: #fff; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-bottom: 12px; }
+    .card h3 { margin: 0 0 10px; font-size: 15px; color: #f1f5f9; }
+    input, select, textarea { width: 100%; box-sizing: border-box; padding: 10px 12px; margin-bottom: 9px; border-radius: 10px; border: 1px solid #334155; background: #0b1120; color: #fff; font-size: 13.5px; }
+    button.btn { width: 100%; padding: 12px; border: none; border-radius: 10px; background: var(--red); color: #fff; font-weight: 700; font-size: 14px; cursor: pointer; }
+    button.btn-green { width: 100%; padding: 11px; border: 1px solid #16a34a; border-radius: 10px; background: #14532d; color: #bbf7d0; font-weight: 700; font-size: 13.5px; cursor: pointer; margin-bottom: 10px; }
+    button.btn:disabled { background: #475569; }
     .hidden { display: none; }
-    .item { background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 10px; margin-bottom: 8px; font-size: 13px; }
+    .msg-banner { padding: 10px; border-radius: 10px; background: #14532d; color: #bbf7d0; font-size: 13px; margin-bottom: 10px; text-align: center; display: none; font-weight: 600; }
+    .item { background: #0b1120; border: 1px solid #26344d; border-radius: 10px; padding: 10px; margin-bottom: 8px; font-size: 13px; line-height: 1.4; }
     .item strong { color: #f87171; }
-    .msg { padding: 10px; border-radius: 8px; background: #14532d; color: #bbf7d0; font-size: 13px; margin-bottom: 10px; text-align: center; display: none; }
+    .row { display: flex; gap: 6px; }
+    .row > * { flex: 1; }
+    /* Sohbet Odası */
+    .chat-box { max-height: 340px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; padding-right: 2px; }
+    .chat-msg { background: #0b1120; border: 1px solid #26344d; border-radius: 10px; padding: 9px 11px; font-size: 13px; }
+    .chat-msg.pinned { border-color: #eab308; background: #42200644; }
+    .role-badge { font-size: 10px; padding: 2px 6px; border-radius: 5px; font-weight: 700; margin-left: 4px; }
+    .role-admin { background: #dc2626; color: #fff; }
+    .role-mod { background: #2563eb; color: #fff; }
+    .role-uye { background: #334155; color: #cbd5e1; }
+    .mod-tools { margin-top: 6px; display: flex; gap: 6px; }
+    .mod-tools button { padding: 3px 8px; font-size: 11px; border-radius: 6px; border: 1px solid #475569; background: #1e293b; color: #e2e8f0; cursor: pointer; }
+    /* Anket */
+    .poll-opt { background: #0b1120; border: 1px solid #334155; border-radius: 9px; padding: 10px; margin-bottom: 7px; cursor: pointer; position: relative; overflow: hidden; }
+    .poll-bar { position: absolute; top: 0; left: 0; bottom: 0; background: #dc262633; z-index: 0; transition: width 0.3s; }
+    .poll-text { position: relative; z-index: 1; display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; }
   </style>
 </head>
 <body>
-  <div class="card">
-    <span class="badge">İSTANBUL 39 İLÇE & MAHALLE KOORDİNASYON</span>
-    <h1>ZAFERE GİDEN YOL</h1>
-    <p id="hosgeldin">İstanbul İl, İlçe ve Mahalle Teşkilat Sistemi</p>
+
+  <div class="header">
+    <div>
+      <h1>🇹🇷 ZAFERE GİDEN YOL</h1>
+      <p id="hosgeldin">Dijital Teşkilat & Seçim Karargâhı</p>
+    </div>
+    <button class="admin-btn" id="adminBtn" onclick="yetkiAc()">🔑 Yönetici</button>
   </div>
 
-  <div class="msg" id="bildirim"></div>
+  <div class="msg-banner" id="bildirim"></div>
 
-  <div class="tabs">
-    <div class="tab active" id="tab1" onclick="sekmeSec(1)">🇹🇷 Üye Ekle</div>
-    <div class="tab" id="tab2" onclick="sekmeSec(2)">📍 Saha Ekle</div>
-    <div class="tab" id="tab3" onclick="sekmeSec(3)">📊 Canlı Liste</div>
+  <div class="nav">
+    <div class="tab active" id="tab1" onclick="sekmeSec(1)">🇹🇷 Teşkilat</div>
+    <div class="tab" id="tab2" onclick="sekmeSec(2)">🗳️ Saha/Sandık</div>
+    <div class="tab" id="tab3" onclick="sekmeSec(3)">💬 Sohbet Odası</div>
+    <div class="tab" id="tab4" onclick="sekmeSec(4)">📋 Dilek/Öneri</div>
+    <div class="tab" id="tab5" onclick="sekmeSec(5)">📊 Anket</div>
+    <div class="tab" id="tab6" onclick="sekmeSec(6)">📥 Liste/Excel</div>
   </div>
 
-  <div class="card" id="form1">
-    <h3 style="margin-top:0;font-size:15px;">İlçe & Mahalle Teşkilat Kaydı</h3>
+  <!-- 1. TEŞKİLAT KAYDI -->
+  <div class="card" id="sec1">
+    <h3>İl / İlçe / Mahalle Görevli & Üye Kaydı</h3>
     <input type="text" id="adSoyad" placeholder="Adınız Soyadınız" />
-    <input type="tel" id="telefon" placeholder="Telefon (İsteğe Bağlı)" />
-    <select id="ilce1"></select>
-    <input type="text" id="mahalle1" placeholder="Mahalle Adı (Örn: Adnan Kahveci Mah.)" />
+    <input type="tel" id="telefon" placeholder="Telefon Numaranız" />
+    <select id="il1"></select>
+    <div class="row">
+      <input type="text" id="ilce1" placeholder="İlçe (Örn: Beylikdüzü)" />
+      <input type="text" id="mahalle1" placeholder="Mahalle (Örn: Gürpınar)" />
+    </div>
     <select id="birim">
       <option value="Mahalle Sorumlusu / Temsilcisi">Mahalle Sorumlusu / Temsilcisi</option>
+      <option value="İlçe Yönetimi">İlçe Yönetimi</option>
+      <option value="Okul Sorumlusu">Okul Sorumlusu</option>
       <option value="Sandık Güvenliği & Müşahit">Sandık Güvenliği & Müşahit</option>
-      <option value="Saha & Stand Çalışması">Saha & Stand Çalışması</option>
+      <option value="Saha & Stand Ekibi">Saha & Stand Ekibi</option>
       <option value="Sosyal Medya & Dijital Ekip">Sosyal Medya & Dijital Ekip</option>
       <option value="Gençlik Kolları">Gençlik Kolları</option>
     </select>
-    <button class="submit" id="btn1" onclick="kaydet('uye')">Anında Sisteme Kaydet</button>
+    <button class="btn" id="btn1" onclick="kaydet('uye')">Teşkilat Kaydını Tamamla</button>
   </div>
 
-  <div class="card hidden" id="form2">
-    <h3 style="margin-top:0;font-size:15px;">Mahalle Faaliyet / Saha Bildirimi</h3>
-    <select id="ilce2"></select>
-    <input type="text" id="mahalle2" placeholder="Mahalle Adı" />
-    <textarea id="sahaNotu" rows="3" placeholder="Mahalledeki çalışma, stand veya ihtiyaç bilgisini yazın..."></textarea>
-    <button class="submit" id="btn2" onclick="kaydet('saha')">Mahalle Verisini Anında Ekle</button>
-  </div>
-
-  <div class="card hidden" id="form3">
-    <h3 style="margin-top:0;font-size:15px;">İstanbul Teşkilat & Saha Kayıtları</h3>
-    <select id="filtreIlce" onchange="listeyiYukle()">
-      <option value="TUMU">Tüm İstanbul (39 İlçe)</option>
+  <!-- 2. SAHA & SANDIK SAYIM -->
+  <div class="card hidden" id="sec2">
+    <h3>Saha Raporu veya Seçim Sandık Tutanak Girişi</h3>
+    <select id="raporTuru" onchange="sandikAlanGoster()">
+      <option value="saha">📍 Mahalle Saha / Stand Çalışma Raporu</option>
+      <option value="sandik">🗳️ Seçim Günü Sandık Sayım & Tutanak Sonucu</option>
     </select>
-    <div id="listeAlani"><p>Yükleniyor...</p></div>
+    <select id="il2"></select>
+    <div class="row">
+      <input type="text" id="ilce2" placeholder="İlçe Adı" />
+      <input type="text" id="mahalle2" placeholder="Mahalle Adı" />
+    </div>
+    <div id="sandikDetay" class="hidden">
+      <div class="row">
+        <input type="text" id="okulAdi" placeholder="Okul Adı" />
+        <input type="text" id="sandikNo" placeholder="Sandık No (Örn: 1042)" />
+      </div>
+      <div class="row">
+        <input type="number" id="zaferOy" placeholder="Zafer Partisi Oy" />
+        <input type="number" id="toplamOy" placeholder="Geçerli Toplam Oy" />
+      </div>
+    </div>
+    <textarea id="sahaNotu" rows="3" placeholder="Saha çalışması, vatandaş talebi veya sandık tutanak/itiraz notunu yazın..."></textarea>
+    <button class="btn" id="btn2" onclick="kaydet('saha')">Merkeze Anında İlet</button>
+  </div>
+
+  <!-- 3. SOHBET ODASI -->
+  <div class="card hidden" id="sec3">
+    <h3>💬 Teşkilatlanma & Strateji Sohbet Odası</h3>
+    <select id="sohbetKanal" onchange="sohbetYukle()">
+      <option value="Genel Teşkilat">🇹🇷 Genel Teşkilat & Tartışma</option>
+      <option value="Saha & Seçim">🗳️ Saha & Sandık Koordinasyon</option>
+      <option value="Dijital Medya">🚀 Sosyal Medya & Propaganda</option>
+    </select>
+    <div id="sabitlemeAlani"></div>
+    <div class="chat-box" id="chatBox"><p style="color:var(--muted)">Mesajlar yükleniyor...</p></div>
+    <div class="row">
+      <input type="text" id="chatInput" placeholder="Öneri, fikir veya mesajınızı yazın..." style="margin-bottom:0;" />
+      <button class="btn" style="width:auto;padding:0 16px;" onclick="mesajGonder()">Gönder</button>
+    </div>
+  </div>
+
+  <!-- 4. DİLEK, ŞİKAYET & ÖNERİ PANOSU -->
+  <div class="card hidden" id="sec4">
+    <h3>📋 Dilek, Şikayet & Öneri Panosu</h3>
+    <select id="panoTuru">
+      <option value="Öneri">💡 Teşkilat / Strateji Önerisi</option>
+      <option value="Dilek">🤝 Dilek / Talep</option>
+      <option value="Şikayet">⚠️ Saha / Teşkilat Şikayeti</option>
+    </select>
+    <div class="row">
+      <input type="text" id="panoIlce" placeholder="İl / İlçe (İsteğe Bağlı)" />
+      <input type="text" id="panoMahalle" placeholder="Mahalle (İsteğe Bağlı)" />
+    </div>
+    <textarea id="panoMetin" rows="3" placeholder="Yönetime iletmek istediğiniz dilek, şikayet veya öneriyi detaylıca yazın..."></textarea>
+    <button class="btn" onclick="panoGonder()">Panoya Gönder</button>
+    <hr style="border-color:#26344d;margin:14px 0;" />
+    <div id="panoListe"></div>
+  </div>
+
+  <!-- 5. SEÇİM & TEŞKİLAT ANKETİ -->
+  <div class="card hidden" id="sec5">
+    <h3>📊 Teşkilat Nabız & Seçim Anketi</h3>
+    <div id="anketOlusturPanel" class="hidden" style="background:#0b1120;padding:10px;border-radius:10px;margin-bottom:12px;border:1px solid #dc2626;">
+      <strong style="font-size:12px;color:#f87171;">🔑 Yönetici Yeni Anket Aç:</strong>
+      <input type="text" id="anketSoru" placeholder="Anket Sorusu (Örn: Bu hafta saha odağımız ne olmalı?)" style="margin-top:6px;" />
+      <input type="text" id="anketSecenekler" placeholder="Seçenekleri virgülle yazın (Örn: Pazar Standı, Esnaf Ziyareti, Gençlik Buluşması)" />
+      <button class="btn" onclick="anketAc()">Anketi Yayınla</button>
+    </div>
+    <div id="anketListe"><p style="color:var(--muted)">Anketler yükleniyor...</p></div>
+  </div>
+  <div class="card hidden" id="sec6">
+    <h3>📥 İl / İlçe / Mahalle Filtreli Liste & Çıktı</h3>
+    <select id="filtreIl" onchange="listeyiFiltrele()">
+      <option value="">Tüm İller (81 İl)</option>
+    </select>
+    <div class="row">
+      <input type="text" id="filtreIlce" oninput="listeyiFiltrele()" placeholder="İlçe yazın (Örn: Beylikdüzü)" />
+      <input type="text" id="filtreMahalle" oninput="listeyiFiltrele()" placeholder="Mahalle yazın (Örn: Gürpınar)" />
+    </div>
+    <button class="btn-green" id="btnExcel" onclick="excelIndir()">📥 Seçili Listeyi Excel (CSV) İndir</button>
+    <div id="listeAlani"><p style="color:var(--muted)">Yükleniyor...</p></div>
   </div>
 
   <script type="module">
     const fbBase = "https://www.gstatic" + ".com/firebasejs/10.12.2/";
     const { initializeApp } = await import(fbBase + "firebase-app.js");
-    const { getFirestore, collection, addDoc, getDocs, query, orderBy, serverTimestamp } = await import(fbBase + "firebase-firestore.js");
+    const { getFirestore, collection, addDoc, getDocs, deleteDoc, updateDoc, doc, query, orderBy, limit, serverTimestamp } = await import(fbBase + "firebase-firestore.js");
 
     const firebaseConfig = {
       apiKey: "AIzaSyAu-sHE083xIHruPRFrN6RQJQzAJgHsXzA",
@@ -91,100 +192,274 @@
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
 
-    const ilceler = [
-      "Adalar","Arnavutköy","Ataşehir","Avcılar","Bağcılar","Bahçelievler","Bakırköy",
-      "Başakşehir","Bayrampaşa","Beşiktaş","Beykoz","Beylikdüzü","Beyoğlu","Büyükçekmece",
-      "Çatalca","Çekmeköy","Esenler","Esenyurt","Eyüpsultan","Fatih","Gaziosmanpaşa",
-      "Güngören","Kadıköy","Kağıthane","Kartal","Küçükçekmece","Maltepe","Pendik",
-      "Sancaktepe","Sarıyer","Silivri","Sultanbeyli","Sultangazi","Şile","Şişli",
-      "Tuzla","Ümraniye","Üsküdar","Zeytinburnu"
+    let rol = localStorage.getItem("zgy_rol") || "uye";
+    let tumKayitlar = [];
+    let suAnkiListe = [];
+
+    const iller = [
+      "İstanbul","Ankara","İzmir","Adana","Adıyaman","Afyonkarahisar","Ağrı","Aksaray","Amasya","Antalya",
+      "Ardahan","Artvin","Aydın","Balıkesir","Bartın","Batman","Bayburt","Bilecik","Bingöl","Bitlis",
+      "Bolu","Burdur","Bursa","Çanakkale","Çankırı","Çorum","Denizli","Diyarbakır","Düzce","Edirne",
+      "Elazığ","Erzincan","Erzurum","Eskişehir","Gaziantep","Giresun","Gümüşhane","Hakkari","Hatay","Iğdır",
+      "Isparta","Kahramanmaraş","Karabük","Karaman","Kars","Kastamonu","Kayseri","Kırıkkale","Kırklareli","Kırşehir",
+      "Kilis","Kocaeli","Konya","Kütahya","Malatya","Manisa","Mardin","Mersin","Muğla","Muş",
+      "Nevşehir","Niğde","Ordu","Osmaniye","Rize","Sakarya","Samsun","Siirt","Sinop","Sivas",
+      "Şanlıurfa","Şırnak","Tekirdağ","Tokat","Trabzon","Tunceli","Uşak","Van","Yalova","Yozgat","Zonguldak"
     ];
 
-    ["ilce1", "ilce2", "filtreIlce"].forEach(id => {
+    ["il1", "il2", "filtreIl"].forEach(id => {
       const sel = document.getElementById(id);
-      ilceler.forEach(ilce => {
+      iller.forEach(il => {
         const opt = document.createElement("option");
-        opt.value = ilce;
-        opt.text = "İstanbul / " + ilce;
-        if (ilce === "Beylikdüzü" && id !== "filtreIlce") opt.selected = true;
+        opt.value = il; opt.text = il;
         sel.appendChild(opt);
       });
     });
 
-    window.sekmeSec = function(no) {
-      [1,2,3].forEach(i => {
-        document.getElementById("tab" + i).classList.toggle("active", no === i);
-        document.getElementById("form" + i).classList.toggle("hidden", no !== i);
-      });
-      if (no === 3) window.listeyiYukle();
+    function tgKullanici() {
+      const u = window.Telegram?.WebApp?.initDataUnsafe?.user;
+      return u ? (u.first_name + (u.username ? " (@" + u.username + ")" : "")) : "Teşkilat Üyesi";
+    }
+
+    function yetkiGuncelleUI() {
+      const btn = document.getElementById("adminBtn");
+      if (rol === "admin") { btn.innerText = "👑 Admin Aktif"; btn.classList.add("active"); document.getElementById("anketOlusturPanel").classList.remove("hidden"); }
+      else if (rol === "mod") { btn.innerText = "🛡️ Moderatör"; btn.classList.add("active"); }
+    }
+    yetkiGuncelleUI();
+
+    window.yetkiAc = function() {
+      const sifre = prompt("Admin şifresi (ZAFER2026) veya Moderatör şifresi (MOD2026) girin:");
+      if (sifre === "ZAFER2026") { rol = "admin"; localStorage.setItem("zgy_rol", "admin"); bildirimGoster("👑 Admin yetkisi açıldı!"); }
+      else if (sifre === "MOD2026") { rol = "mod"; localStorage.setItem("zgy_rol", "mod"); bildirimGoster("🛡️ Moderatör yetkisi açıldı!"); }
+      else if (sifre !== null) { alert("Hatalı yetki şifresi."); }
+      yetkiGuncelleUI();
     };
 
-    function mesajGoster(metin) {
+    function bildirimGoster(metin) {
       const el = document.getElementById("bildirim");
-      el.innerText = metin;
-      el.style.display = "block";
+      el.innerText = metin; el.style.display = "block";
       setTimeout(() => { el.style.display = "none"; }, 4000);
     }
 
-    window.kaydet = async function(tip) {
-      const tgUser = (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initDataUnsafe)
-        ? window.Telegram.WebApp.initDataUnsafe.user : null;
-      const tgAd = tgUser ? (tgUser.first_name + (tgUser.username ? " (@" + tgUser.username + ")" : "")) : "Web Üyesi";
+    window.sekmeSec = function(no) {
+      [1,2,3,4,5,6].forEach(i => {
+        document.getElementById("tab" + i).classList.toggle("active", no === i);
+        document.getElementById("sec" + i).classList.toggle("hidden", no !== i);
+      });
+      if (no === 3) window.sohbetYukle();
+      if (no === 4) window.panoYukle();
+      if (no === 5) window.anketYukle();
+      if (no === 6) window.verileriGetir();
+    };
 
+    window.sandikAlanGoster = function() {
+      const tur = document.getElementById("raporTuru").value;
+      document.getElementById("sandikDetay").classList.toggle("hidden", tur !== "sandik");
+    };
+
+    window.kaydet = async function(tip) {
+      const tgAd = tgKullanici();
       if (tip === "uye") {
         const ad = document.getElementById("adSoyad").value.trim();
         const tel = document.getElementById("telefon").value.trim();
-        const ilce = document.getElementById("ilce1").value;
+        const il = document.getElementById("il1").value;
+        const ilce = document.getElementById("ilce1").value.trim();
         const mahalle = document.getElementById("mahalle1").value.trim();
         const birim = document.getElementById("birim").value;
-        if (!ad || !mahalle) { alert("Lütfen ad soyad ve mahalle alanlarını doldurun."); return; }
+        if (!ad || !ilce || !mahalle) { alert("Ad soyad, ilçe ve mahalle zorunludur."); return; }
         document.getElementById("btn1").disabled = true;
-        await addDoc(collection(db, "istanbul_kayitlar"), {
-          tip: "uye", ad, tel, ilce, mahalle, birim, tgAd, tarih: serverTimestamp()
-        });
-        document.getElementById("adSoyad").value = "";
-        document.getElementById("mahalle1").value = "";
-        document.getElementById("btn1").disabled = false;
-        mesajGoster("✅ Kaydınız anında sisteme işlendi!");
-        window.sekmeSec(3);
+        await addDoc(collection(db, "istanbul_kayitlar"), { tip: "uye", ad, tel, il, ilce, mahalle, birim, tgAd, gruba_atildi: false, tarih: serverTimestamp() });
+        document.getElementById("adSoyad").value = ""; document.getElementById("mahalle1").value = ""; document.getElementById("btn1").disabled = false;
+        bildirimGoster("✅ Teşkilat kaydınız merkeze işlendi!");
+        window.sekmeSec(6);
       } else {
-        const ilce = document.getElementById("ilce2").value;
+        const raporTuru = document.getElementById("raporTuru").value;
+        const il = document.getElementById("il2").value;
+        const ilce = document.getElementById("ilce2").value.trim();
         const mahalle = document.getElementById("mahalle2").value.trim();
-        const not = document.getElementById("sahaNotu").value.trim();
-        if (!mahalle || !not) { alert("Lütfen mahalle adı ve saha notunu doldurun."); return; }
+        let not = document.getElementById("sahaNotu").value.trim();
+        if (!ilce || !mahalle || !not) { alert("İlçe, mahalle ve açıklama zorunludur."); return; }
+        if (raporTuru === "sandik") {
+          const okul = document.getElementById("okulAdi").value.trim();
+          const sno = document.getElementById("sandikNo").value.trim();
+          const zoy = document.getElementById("zaferOy").value;
+          const toy = document.getElementById("toplamOy").value;
+          not = `[SANDIK TUTANAK] Okul: ${okul} | Sandık: ${sno} | Zafer Oy: ${zoy}/${toy} | Not: ${not}`;
+        }
         document.getElementById("btn2").disabled = true;
-        await addDoc(collection(db, "istanbul_kayitlar"), {
-          tip: "saha", ilce, mahalle, not, tgAd, tarih: serverTimestamp()
-        });
-        document.getElementById("mahalle2").value = "";
-        document.getElementById("sahaNotu").value = "";
-        document.getElementById("btn2").disabled = false;
-        mesajGoster("✅ Mahalle saha bildirimi anında eklendi!");
-        window.sekmeSec(3);
+        await addDoc(collection(db, "istanbul_kayitlar"), { tip: raporTuru, il, ilce, mahalle, not, tgAd, gruba_atildi: false, tarih: serverTimestamp() });
+        document.getElementById("sahaNotu").value = ""; document.getElementById("btn2").disabled = false;
+        bildirimGoster("✅ Raporunuz merkeze iletildi!");
+        window.sekmeSec(6);
       }
     };
 
-    window.listeyiYukle = async function() {
-      const alan = document.getElementById("listeAlani");
-      const filtre = document.getElementById("filtreIlce").value;
-      alan.innerHTML = "<p>Veriler getiriliyor...</p>";
-      const q = query(collection(db, "istanbul_kayitlar"), orderBy("tarih", "desc"));
+    window.mesajGonder = async function() {
+      const inp = document.getElementById("chatInput");
+      const metin = inp.value.trim();
+      const kanal = document.getElementById("sohbetKanal").value;
+      if (!metin) return;
+      inp.value = "";
+      await addDoc(collection(db, "teskilat_sohbet"), { kanal, metin, yazar: tgKullanici(), rol, sabit: false, tarih: serverTimestamp() });
+      window.sohbetYukle();
+    };
+
+    window.sohbetYukle = async function() {
+      const box = document.getElementById("chatBox");
+      const pinBox = document.getElementById("sabitlemeAlani");
+      const kanal = document.getElementById("sohbetKanal").value;
+      const q = query(collection(db, "teskilat_sohbet"), orderBy("tarih", "desc"), limit(40));
+      const snap = await getDocs(q);
+      let html = ""; let pinHtml = "";
+      snap.forEach(d => {
+        const m = d.data();
+        if (m.kanal !== kanal) return;
+        const badge = m.rol === "admin" ? `<span class="role-badge role-admin">ADMIN</span>` : (m.rol === "mod" ? `<span class="role-badge role-mod">MOD</span>` : `<span class="role-badge role-uye">ÜYE</span>`);
+        const modBtns = (rol === "admin" || rol === "mod") ? `<div class="mod-tools"><button onclick="mesajSabitle('${d.id}', ${!m.sabit})">📌 ${m.sabit ? "Kaldır" : "Sabitle"}</button><button onclick="mesajSil('${d.id}')">🗑️ Sil</button></div>` : "";
+        const kart = `<div class="chat-msg ${m.sabit ? "pinned" : ""}"><strong>${m.yazar}</strong>${badge}<br/>${m.metin}${modBtns}</div>`;
+        if (m.sabit) pinHtml += kart; else html = kart + html;
+      });
+      pinBox.innerHTML = pinHtml;
+      box.innerHTML = html || "Bu odada henüz mesaj yok. İlk fikri siz paylaşın!";
+      box.scrollTop = box.scrollHeight;
+    };
+
+    window.mesajSil = async function(id) { await deleteDoc(doc(db, "teskilat_sohbet", id)); window.sohbetYukle(); };
+    window.mesajSabitle = async function(id, durum) { await updateDoc(doc(db, "teskilat_sohbet", id), { sabit: durum }); window.sohbetYukle(); };
+
+    window.panoGonder = async function() {
+      const tur = document.getElementById("panoTuru").value;
+      const ilce = document.getElementById("panoIlce").value.trim();
+      const mahalle = document.getElementById("panoMahalle").value.trim();
+      const metin = document.getElementById("panoMetin").value.trim();
+      if (!metin) { alert("Lütfen mesajınızı yazın."); return; }
+      await addDoc(collection(db, "teskilat_pano"), { tur, ilce, mahalle, metin, yazar: tgKullanici(), durum: "İnceleniyor", tarih: serverTimestamp() });
+      document.getElementById("panoMetin").value = "";
+      bildirimGoster("✅ Bildiriminiz panoya eklendi!");
+      window.panoYukle();
+    };
+
+    window.panoYukle = async function() {
+      const alan = document.getElementById("panoListe");
+      const q = query(collection(db, "teskilat_pano"), orderBy("tarih", "desc"), limit(25));
       const snap = await getDocs(q);
       let html = "";
-      snap.forEach(doc => {
-        const d = doc.data();
-        if (filtre !== "TUMU" && d.ilce !== filtre) return;
-        if (d.tip === "uye") {
-          html += `<div class="item"><strong>🇹🇷 ${d.ilce} / ${d.mahalle}</strong><br/>👤 ${d.ad} — ${d.birim}</div>`;
-        } else {
-          html += `<div class="item"><strong>📍 ${d.ilce} / ${d.mahalle} (Saha)</strong><br/>📝 ${d.not}<br/><small style="color:#94a3b8;">Ekleyen: ${d.tgAd || ""}</small></div>`;
+      snap.forEach(d => {
+        const p = d.data();
+        const adminCoz = (rol === "admin" || rol === "mod") ? `<div class="mod-tools"><button onclick="panoDurum('${d.id}')">✅ Çözüldü İşaretle</button></div>` : "";
+        html += `<div class="item"><strong>[${p.tur}] ${p.ilce || ""} ${p.mahalle || ""}</strong> • <span style="color:#38bdf8">${p.durum}</span><br/>${p.metin}<br/><small style="color:var(--muted)">Gönderen: ${p.yazar}</small>${adminCoz}</div>`;
+      });
+      alan.innerHTML = html || "Henüz dilek veya öneri girilmemiş.";
+    };
+    window.panoDurum = async function(id) { await updateDoc(doc(db, "teskilat_pano", id), { durum: "Çözüldü ✅" }); window.panoYukle(); };
+
+    window.anketAc = async function() {
+      const soru = document.getElementById("anketSoru").value.trim();
+      const secStr = document.getElementById("anketSecenekler").value.trim();
+      if (!soru || !secStr) { alert("Soru ve seçenekleri yazın."); return; }
+      const secenekler = secStr.split(",").map(s => ({ ad: s.trim(), oy: 0 })).filter(x => x.ad);
+      await addDoc(collection(db, "teskilat_anket"), { soru, secenekler, tarih: serverTimestamp() });
+      document.getElementById("anketSoru").value = ""; document.getElementById("anketSecenekler").value = "";
+      bildirimGoster("📊 Yeni anket yayınlandı!");
+      window.anketYukle();
+    };
+
+    window.anketYukle = async function() {
+      const alan = document.getElementById("anketListe");
+      const q = query(collection(db, "teskilat_anket"), orderBy("tarih", "desc"), limit(10));
+      const snap = await getDocs(q);
+      let html = "";
+      snap.forEach(d => {
+        const a = d.data();
+        const toplam = a.secenekler.reduce((t, x) => t + (x.oy || 0), 0);
+        let opts = "";
+        a.secenekler.forEach((s, idx) => {
+          const yuzde = toplam ? Math.round((s.oy / toplam) * 100) : 0;
+          opts += `<div class="poll-opt" onclick="oyVer('${d.id}', ${idx})"><div class="poll-bar" style="width:${yuzde}%"></div><div class="poll-text"><span>${s.ad}</span><span>%${yuzde} (${s.oy})</span></div></div>`;
+        });
+        html += `<div class="item"><strong>📊 ${a.soru}</strong><div style="margin-top:8px;">${opts}</div><small style="color:var(--muted)">Toplam Oy: ${toplam}</small></div>`;
+      });
+      alan.innerHTML = html || "Aktif anket bulunmuyor. Yönetici girişiyle anket açabilirsiniz.";
+    };
+
+    window.oyVer = async function(anketId, idx) {
+      if (localStorage.getItem("oy_" + anketId)) { alert("Bu ankete zaten oy verdiniz."); return; }
+      const snap = await getDocs(query(collection(db, "teskilat_anket")));
+      snap.forEach(async d => {
+        if (d.id === anketId) {
+          const liste = d.data().secenekler;
+          liste[idx].oy = (liste[idx].oy || 0) + 1;
+          await updateDoc(doc(db, "teskilat_anket", anketId), { secenekler: liste });
+          localStorage.setItem("oy_" + anketId, "1");
+          bildirimGoster("✅ Oyunuz kaydedildi!");
+          window.anketYukle();
         }
       });
-      alan.innerHTML = html || "<p>Bu ilçe için henüz kayıt girilmemiş. İlk kaydı siz ekleyin!</p>";
+    };
+
+    window.verileriGetir = async function() {
+      const alan = document.getElementById("listeAlani");
+      alan.innerHTML = "Kayıtlar getiriliyor...";
+      const q = query(collection(db, "istanbul_kayitlar"), orderBy("tarih", "desc"));
+      const snap = await getDocs(q);
+      tumKayitlar = [];
+      snap.forEach(doc => tumKayitlar.push(doc.data()));
+      window.listeyiFiltrele();
+    };
+
+    window.listeyiFiltrele = function() {
+      const alan = document.getElementById("listeAlani");
+      const fIl = document.getElementById("filtreIl").value.toLocaleLowerCase("tr-TR");
+      const fIlce = document.getElementById("filtreIlce").value.trim().toLocaleLowerCase("tr-TR");
+      const fMah = document.getElementById("filtreMahalle").value.trim().toLocaleLowerCase("tr-TR");
+
+      suAnkiListe = tumKayitlar.filter(d => {
+        const il = (d.il || "İstanbul").toLocaleLowerCase("tr-TR");
+        const ilce = (d.ilce || "").toLocaleLowerCase("tr-TR");
+        const mah = (d.mahalle || "").toLocaleLowerCase("tr-TR");
+        if (fIl && il !== fIl) return false;
+        if (fIlce && !ilce.includes(fIlce)) return false;
+        if (fMah && !mah.includes(fMah)) return false;
+        return true;
+      });
+
+      document.getElementById("btnExcel").innerText = `📥 Seçili Listeyi Excel İndir (${suAnkiListe.length} Kayıt)`;
+      let html = "";
+      suAnkiListe.forEach(d => {
+        const ilG = d.il || "İstanbul";
+        if (d.tip === "uye") {
+          html += `<div class="item"><strong>🇹🇷 ${ilG} / ${d.ilce} / ${d.mahalle}</strong><br/>👤 ${d.ad} — ${d.birim}${d.tel ? " (" + d.tel + ")" : ""}</div>`;
+        } else {
+          html += `<div class="item"><strong>${d.tip === "sandik" ? "🗳️" : "📍"} ${ilG} / ${d.ilce} / ${d.mahalle}</strong><br/>📝 ${d.not}<br/><small style="color:var(--muted)">Ekleyen: ${d.tgAd || ""}</small></div>`;
+        }
+      });
+      alan.innerHTML = html || "Yazdığınız filtreye uygun kayıt bulunamadı.";
+    };
+
+    window.excelIndir = function() {
+      if (!suAnkiListe.length) { alert("İndirilecek kayıt bulunamadı."); return; }
+      let csv = "\uFEFFTur;Il;Ilce;Mahalle;Ad_Soyad;Telefon;Gorev_veya_Rapor;Ekleyen\n";
+      suAnkiListe.forEach(d => {
+        const tur = d.tip === "uye" ? "Teskilat Kaydi" : (d.tip === "sandik" ? "Sandik Tutanak" : "Saha Raporu");
+        const detay = d.tip === "uye" ? (d.birim || "") : (d.not || "").replace(/;/g, ",");
+        csv += `${tur};${d.il || "İstanbul"};${d.ilce};${d.mahalle};${d.ad || "-"};${d.tel || "-"};${detay};${d.tgAd || "-"}\n`;
+      });
+      const fIl = document.getElementById("filtreIl").value || "Turkiye";
+      const fIlce = document.getElementById("filtreIlce").value.trim() || "TumIlceler";
+      const fMah = document.getElementById("filtreMahalle").value.trim() || "TumMahalleler";
+      const dosyaAdi = `ZafereGidenYol_${fIl}_${fIlce}_${fMah}.csv`.replace(/\s+/g, "_");
+
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url; link.download = dosyaAdi;
+      document.body.appendChild(link); link.click(); document.body.removeChild(link);
+      bildirimGoster(`✅ ${dosyaAdi} indirildi!`);
     };
 
     window.addEventListener("load", () => {
-      if (window.Telegram && window.Telegram.WebApp) {
+      if (window.Telegram?.WebApp) {
         window.Telegram.WebApp.expand();
         const u = window.Telegram.WebApp.initDataUnsafe?.user;
         if (u) document.getElementById("hosgeldin").innerText = "Hoş geldin, " + u.first_name;
@@ -193,3 +468,4 @@
   </script>
 </body>
 </html>
+
