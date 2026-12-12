@@ -1008,6 +1008,42 @@ document.addEventListener('DOMContentLoaded', () => {
     if (nft) nft.remove();
     if (pbox) pbox.remove();
  });
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const ilceAdres = "Adnan Kahveci, Yavuz Sultan Selim Blv. No:16 D:59, 34520 Beylikdüzü/İstanbul (Paradise AVM)";
+    const mapsUrl = "https://google.com" + encodeURIComponent(ilceAdres);
+
+    const btnIlce = document.getElementById('btnIlce');
+    if (btnIlce) {
+      btnIlce.onclick = () => window.open(mapsUrl, '_blank');
+    }
+
+    const resSec = document.getElementById('s-res');
+    if (resSec) {
+      const adresKart = document.createElement('div');
+      adresKart.className = 'card';
+      adresKart.style.border = '1px solid #f5b942';
+      adresKart.innerHTML = `
+        <h2>📍 Zafer Partisi Beylikdüzü İlçe Başkanlığı</h2>
+        <p style="color:#e2e8f0;margin-bottom:8px;"><b>Konum:</b> Paradise AVM<br><b>Adres:</b> ${ilceAdres}</p>
+        <button class="btn bgold" onclick="window.open('${mapsUrl}', '_blank')">🗺️ Haritada Yol Tarifi Al</button>
+      `;
+      resSec.prepend(adresKart);
+    }
+  });
+</script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const hedef = "Adnan Kahveci, Yavuz Sultan Selim Blv. No:16 D:59, 34520 Beylikdüzü/İstanbul (Paradise AVM)";
+    const dogruHarita = ["https://google.com", "/maps/search/?api=1&query="].join("") + encodeURIComponent(hedef);
+
+    const b1 = document.getElementById('btnIlce');
+    if (b1) b1.onclick = () => window.open(dogruHarita, '_blank');
+
+    const b2 = document.querySelector('#s-res .bgold');
+    if (b2) b2.onclick = () => window.open(dogruHarita, '_blank');
+  });
 </script>
 </body>
 </html>
