@@ -10,17 +10,21 @@
     document.head.appendChild(s);
   </script>
   <style>
-    body { font-family: system-ui, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 16px; }
-    .card { background: #1e293b; border: 1px solid #334155; border-radius: 14px; padding: 16px; margin-bottom: 14px; }
-    h1 { font-size: 20px; color: #ef4444; margin: 0 0 6px; }
-    p { font-size: 13px; color: #94a3b8; margin: 0 0 12px; }
-    .tabs { display: flex; gap: 8px; margin-bottom: 14px; }
-    .tab { flex: 1; padding: 10px; border-radius: 10px; border: 1px solid #475569; background: #0f172a; color: #cbd5e1; font-weight: 600; font-size: 13px; cursor: pointer; text-align: center; }
+    body { font-family: system-ui, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 14px; }
+    .card { background: #1e293b; border: 1px solid #334155; border-radius: 14px; padding: 15px; margin-bottom: 12px; }
+    h1 { font-size: 19px; color: #ef4444; margin: 0 0 4px; }
+    p { font-size: 13px; color: #94a3b8; margin: 0; }
+    .tabs { display: flex; gap: 6px; margin-bottom: 12px; }
+    .tab { flex: 1; padding: 10px 6px; border-radius: 10px; border: 1px solid #475569; background: #0f172a; color: #cbd5e1; font-weight: 600; font-size: 12px; cursor: pointer; text-align: center; }
     .tab.active { background: #dc2626; border-color: #dc2626; color: #fff; }
-    input, select, textarea { width: 100%; box-sizing: border-box; padding: 12px; margin-bottom: 10px; border-radius: 10px; border: 1px solid #475569; background: #0f172a; color: #fff; font-size: 14px; }
-    button.submit { width: 100%; padding: 14px; border: none; border-radius: 10px; background: #dc2626; color: #fff; font-weight: 700; font-size: 15px; cursor: pointer; }
-    .badge { display: inline-block; background: #dc262622; color: #f87171; padding: 4px 10px; border-radius: 99px; font-size: 12px; font-weight: 600; margin-bottom: 8px; }
+    input, select, textarea { width: 100%; box-sizing: border-box; padding: 11px; margin-bottom: 10px; border-radius: 10px; border: 1px solid #475569; background: #0f172a; color: #fff; font-size: 14px; }
+    button.submit { width: 100%; padding: 13px; border: none; border-radius: 10px; background: #dc2626; color: #fff; font-weight: 700; font-size: 15px; cursor: pointer; }
+    button.submit:disabled { background: #64748b; }
+    .badge { display: inline-block; background: #dc262622; color: #f87171; padding: 4px 10px; border-radius: 99px; font-size: 11px; font-weight: 700; margin-bottom: 6px; }
     .hidden { display: none; }
+    .item { background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 10px; margin-bottom: 8px; font-size: 13px; }
+    .item strong { color: #f87171; }
+    .msg { padding: 10px; border-radius: 8px; background: #14532d; color: #bbf7d0; font-size: 13px; margin-bottom: 10px; text-align: center; display: none; }
   </style>
 </head>
 <body>
@@ -30,14 +34,18 @@
     <p id="hosgeldin">İstanbul İl, İlçe ve Mahalle Teşkilat Sistemi</p>
   </div>
 
+  <div class="msg" id="bildirim"></div>
+
   <div class="tabs">
-    <div class="tab active" id="tab1" onclick="sekmeSec(1)">🇹🇷 Üye / Görevli Ekle</div>
-    <div class="tab" id="tab2" onclick="sekmeSec(2)">📍 Mahalle Saha Ekle</div>
+    <div class="tab active" id="tab1" onclick="sekmeSec(1)">🇹🇷 Üye Ekle</div>
+    <div class="tab" id="tab2" onclick="sekmeSec(2)">📍 Saha Ekle</div>
+    <div class="tab" id="tab3" onclick="sekmeSec(3)">📊 Canlı Liste</div>
   </div>
 
   <div class="card" id="form1">
-    <h3 style="margin-top:0;font-size:16px;">İlçe & Mahalle Teşkilat Kaydı</h3>
+    <h3 style="margin-top:0;font-size:15px;">İlçe & Mahalle Teşkilat Kaydı</h3>
     <input type="text" id="adSoyad" placeholder="Adınız Soyadınız" />
+    <input type="tel" id="telefon" placeholder="Telefon (İsteğe Bağlı)" />
     <select id="ilce1"></select>
     <input type="text" id="mahalle1" placeholder="Mahalle Adı (Örn: Adnan Kahveci Mah.)" />
     <select id="birim">
@@ -47,18 +55,42 @@
       <option value="Sosyal Medya & Dijital Ekip">Sosyal Medya & Dijital Ekip</option>
       <option value="Gençlik Kolları">Gençlik Kolları</option>
     </select>
-    <button class="submit" onclick="kayitGonder('uye_kayit')">Teşkilat Kaydını Gönder</button>
+    <button class="submit" id="btn1" onclick="kaydet('uye')">Anında Sisteme Kaydet</button>
   </div>
 
   <div class="card hidden" id="form2">
-    <h3 style="margin-top:0;font-size:16px;">Mahalle Faaliyet / Saha Bildirimi</h3>
+    <h3 style="margin-top:0;font-size:15px;">Mahalle Faaliyet / Saha Bildirimi</h3>
     <select id="ilce2"></select>
     <input type="text" id="mahalle2" placeholder="Mahalle Adı" />
-    <textarea id="sahaNotu" rows="3" placeholder="Mahalledeki çalışma, etkinlik, stand veya ihtiyaç bilgisini yazın..."></textarea>
-    <button class="submit" onclick="kayitGonder('saha_ekleme')">Mahalle Verisini Sisteme Ekle</button>
+    <textarea id="sahaNotu" rows="3" placeholder="Mahalledeki çalışma, stand veya ihtiyaç bilgisini yazın..."></textarea>
+    <button class="submit" id="btn2" onclick="kaydet('saha')">Mahalle Verisini Anında Ekle</button>
   </div>
 
-  <script>
+  <div class="card hidden" id="form3">
+    <h3 style="margin-top:0;font-size:15px;">İstanbul Teşkilat & Saha Kayıtları</h3>
+    <select id="filtreIlce" onchange="listeyiYukle()">
+      <option value="TUMU">Tüm İstanbul (39 İlçe)</option>
+    </select>
+    <div id="listeAlani"><p>Yükleniyor...</p></div>
+  </div>
+
+  <script type="module">
+    const fbBase = "https://www.gstatic" + ".com/firebasejs/10.12.2/";
+    const { initializeApp } = await import(fbBase + "firebase-app.js");
+    const { getFirestore, collection, addDoc, getDocs, query, orderBy, serverTimestamp } = await import(fbBase + "firebase-firestore.js");
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAu-sHE083xIHruPRFrN6RQJQzAJgHsXzA",
+      authDomain: "zafere-giden-yol" + ".firebaseapp.com",
+      projectId: "zafere-giden-yol",
+      storageBucket: "zafere-giden-yol" + ".firebasestorage.app",
+      messagingSenderId: "913871379960",
+      appId: "1:913871379960:web:37d7b52b97280f3abeca0d"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
     const ilceler = [
       "Adalar","Arnavutköy","Ataşehir","Avcılar","Bağcılar","Bahçelievler","Bakırköy",
       "Başakşehir","Bayrampaşa","Beşiktaş","Beykoz","Beylikdüzü","Beyoğlu","Büyükçekmece",
@@ -68,50 +100,96 @@
       "Tuzla","Ümraniye","Üsküdar","Zeytinburnu"
     ];
 
-    ["ilce1", "ilce2"].forEach(id => {
+    ["ilce1", "ilce2", "filtreIlce"].forEach(id => {
       const sel = document.getElementById(id);
       ilceler.forEach(ilce => {
         const opt = document.createElement("option");
         opt.value = ilce;
         opt.text = "İstanbul / " + ilce;
-        if (ilce === "Beylikdüzü") opt.selected = true;
+        if (ilce === "Beylikdüzü" && id !== "filtreIlce") opt.selected = true;
         sel.appendChild(opt);
       });
     });
 
-    function sekmeSec(no) {
-      document.getElementById("tab1").classList.toggle("active", no === 1);
-      document.getElementById("tab2").classList.toggle("active", no === 2);
-      document.getElementById("form1").classList.toggle("hidden", no !== 1);
-      document.getElementById("form2").classList.toggle("hidden", no !== 2);
-    }
-
-    window.onload = function() {
-      const tg = window.Telegram.WebApp;
-      tg.expand();
-      if (tg.initDataUnsafe && tg.initDataUnsafe.user) {
-        document.getElementById("hosgeldin").innerText = "Hoş geldin, " + tg.initDataUnsafe.user.first_name;
-      }
+    window.sekmeSec = function(no) {
+      [1,2,3].forEach(i => {
+        document.getElementById("tab" + i).classList.toggle("active", no === i);
+        document.getElementById("form" + i).classList.toggle("hidden", no !== i);
+      });
+      if (no === 3) window.listeyiYukle();
     };
 
-    function kayitGonder(tip) {
-      const tg = window.Telegram.WebApp;
-      if (tip === "uye_kayit") {
+    function mesajGoster(metin) {
+      const el = document.getElementById("bildirim");
+      el.innerText = metin;
+      el.style.display = "block";
+      setTimeout(() => { el.style.display = "none"; }, 4000);
+    }
+
+    window.kaydet = async function(tip) {
+      const tgUser = (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initDataUnsafe)
+        ? window.Telegram.WebApp.initDataUnsafe.user : null;
+      const tgAd = tgUser ? (tgUser.first_name + (tgUser.username ? " (@" + tgUser.username + ")" : "")) : "Web Üyesi";
+
+      if (tip === "uye") {
         const ad = document.getElementById("adSoyad").value.trim();
+        const tel = document.getElementById("telefon").value.trim();
         const ilce = document.getElementById("ilce1").value;
         const mahalle = document.getElementById("mahalle1").value.trim();
         const birim = document.getElementById("birim").value;
         if (!ad || !mahalle) { alert("Lütfen ad soyad ve mahalle alanlarını doldurun."); return; }
-        tg.sendData(JSON.stringify({ tip, ad, ilce, mahalle, birim }));
+        document.getElementById("btn1").disabled = true;
+        await addDoc(collection(db, "istanbul_kayitlar"), {
+          tip: "uye", ad, tel, ilce, mahalle, birim, tgAd, tarih: serverTimestamp()
+        });
+        document.getElementById("adSoyad").value = "";
+        document.getElementById("mahalle1").value = "";
+        document.getElementById("btn1").disabled = false;
+        mesajGoster("✅ Kaydınız anında sisteme işlendi!");
+        window.sekmeSec(3);
       } else {
         const ilce = document.getElementById("ilce2").value;
         const mahalle = document.getElementById("mahalle2").value.trim();
         const not = document.getElementById("sahaNotu").value.trim();
         if (!mahalle || !not) { alert("Lütfen mahalle adı ve saha notunu doldurun."); return; }
-        tg.sendData(JSON.stringify({ tip, ilce, mahalle, not }));
+        document.getElementById("btn2").disabled = true;
+        await addDoc(collection(db, "istanbul_kayitlar"), {
+          tip: "saha", ilce, mahalle, not, tgAd, tarih: serverTimestamp()
+        });
+        document.getElementById("mahalle2").value = "";
+        document.getElementById("sahaNotu").value = "";
+        document.getElementById("btn2").disabled = false;
+        mesajGoster("✅ Mahalle saha bildirimi anında eklendi!");
+        window.sekmeSec(3);
       }
-      tg.close();
-    }
+    };
+
+    window.listeyiYukle = async function() {
+      const alan = document.getElementById("listeAlani");
+      const filtre = document.getElementById("filtreIlce").value;
+      alan.innerHTML = "<p>Veriler getiriliyor...</p>";
+      const q = query(collection(db, "istanbul_kayitlar"), orderBy("tarih", "desc"));
+      const snap = await getDocs(q);
+      let html = "";
+      snap.forEach(doc => {
+        const d = doc.data();
+        if (filtre !== "TUMU" && d.ilce !== filtre) return;
+        if (d.tip === "uye") {
+          html += `<div class="item"><strong>🇹🇷 ${d.ilce} / ${d.mahalle}</strong><br/>👤 ${d.ad} — ${d.birim}</div>`;
+        } else {
+          html += `<div class="item"><strong>📍 ${d.ilce} / ${d.mahalle} (Saha)</strong><br/>📝 ${d.not}<br/><small style="color:#94a3b8;">Ekleyen: ${d.tgAd || ""}</small></div>`;
+        }
+      });
+      alan.innerHTML = html || "<p>Bu ilçe için henüz kayıt girilmemiş. İlk kaydı siz ekleyin!</p>";
+    };
+
+    window.addEventListener("load", () => {
+      if (window.Telegram && window.Telegram.WebApp) {
+        window.Telegram.WebApp.expand();
+        const u = window.Telegram.WebApp.initDataUnsafe?.user;
+        if (u) document.getElementById("hosgeldin").innerText = "Hoş geldin, " + u.first_name;
+      }
+    });
   </script>
 </body>
 </html>
